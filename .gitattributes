@@ -1,0 +1,5 @@
+*.CATScript text working-tree-encoding=CP1251 eol=crlf
+*.CATNls text working-tree-encoding=CP1251 eol=crlf
+
+*.bmp binary
+*.png binary

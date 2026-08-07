@@ -1,29 +1,29 @@
-' ГОСТ Р 2.104-2023. Форма 2 — версия 30
-' Основная надпись для текстовых конструкторских документов
-' (первый или заглавный лист) для CATIA V5 Drafting.
+' Р“РћРЎРў Р  2.104-2023. Р¤РѕСЂРјР° 2 вЂ” РІРµСЂСЃРёСЏ 30
+' РћСЃРЅРѕРІРЅР°СЏ РЅР°РґРїРёСЃСЊ РґР»СЏ С‚РµРєСЃС‚РѕРІС‹С… РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂСЃРєРёС… РґРѕРєСѓРјРµРЅС‚РѕРІ
+' (РїРµСЂРІС‹Р№ РёР»Рё Р·Р°РіР»Р°РІРЅС‹Р№ Р»РёСЃС‚) РґР»СЏ CATIA V5 Drafting.
 '
-' Основано на стандартном примере Drawing_Titleblock_Sample1.CATScript.
-' Геометрия основной надписи построена по размерам формы 2:
-'   ширина 185 мм; высота основной части над рамкой 40 мм;
-'   нижнее поле до границы листа 5 мм; полная высота 45 мм.
-'   графа версии 35 добавляется отдельной процедурой CATDrw_AddVersionBlock.
-'   графы 27-30 добавляются отдельной процедурой CATDrw_AddAdditionalFields2730;
-'   обязательные дополнительные графы 19-23 создаются одновременно с основной надписью;
-'   необязательные графы 24-25 добавляются процедурой CATDrw_AddOptionalFields2425.
-'   все линии граф 19-25 выполняются сплошными основными (толстыми) линиями.
+' РћСЃРЅРѕРІР°РЅРѕ РЅР° СЃС‚Р°РЅРґР°СЂС‚РЅРѕРј РїСЂРёРјРµСЂРµ Drawing_Titleblock_Sample1.CATScript.
+' Р“РµРѕРјРµС‚СЂРёСЏ РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃРё РїРѕСЃС‚СЂРѕРµРЅР° РїРѕ СЂР°Р·РјРµСЂР°Рј С„РѕСЂРјС‹ 2:
+'   С€РёСЂРёРЅР° 185 РјРј; РІС‹СЃРѕС‚Р° РѕСЃРЅРѕРІРЅРѕР№ С‡Р°СЃС‚Рё РЅР°Рґ СЂР°РјРєРѕР№ 40 РјРј;
+'   РЅРёР¶РЅРµРµ РїРѕР»Рµ РґРѕ РіСЂР°РЅРёС†С‹ Р»РёСЃС‚Р° 5 РјРј; РїРѕР»РЅР°СЏ РІС‹СЃРѕС‚Р° 45 РјРј.
+'   РіСЂР°С„Р° РІРµСЂСЃРёРё 35 РґРѕР±Р°РІР»СЏРµС‚СЃСЏ РѕС‚РґРµР»СЊРЅРѕР№ РїСЂРѕС†РµРґСѓСЂРѕР№ CATDrw_AddVersionBlock.
+'   РіСЂР°С„С‹ 27-30 РґРѕР±Р°РІР»СЏСЋС‚СЃСЏ РѕС‚РґРµР»СЊРЅРѕР№ РїСЂРѕС†РµРґСѓСЂРѕР№ CATDrw_AddAdditionalFields2730;
+'   РѕР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РіСЂР°С„С‹ 19-23 СЃРѕР·РґР°СЋС‚СЃСЏ РѕРґРЅРѕРІСЂРµРјРµРЅРЅРѕ СЃ РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃСЊСЋ;
+'   РЅРµРѕР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РіСЂР°С„С‹ 24-25 РґРѕР±Р°РІР»СЏСЋС‚СЃСЏ РїСЂРѕС†РµРґСѓСЂРѕР№ CATDrw_AddOptionalFields2425.
+'   РІСЃРµ Р»РёРЅРёРё РіСЂР°С„ 19-25 РІС‹РїРѕР»РЅСЏСЋС‚СЃСЏ СЃРїР»РѕС€РЅС‹РјРё РѕСЃРЅРѕРІРЅС‹РјРё (С‚РѕР»СЃС‚С‹РјРё) Р»РёРЅРёСЏРјРё.
 '
-' Для листа А4 книжной ориентации:
-'   рамка: слева 20 мм, справа/сверху/снизу 5 мм;
-'   основная надпись занимает всю ширину рамки: 185 мм.
-' Для листа А4 альбомной ориентации по схеме ГОСТ Р 2.106-2019:
-'   рамка: слева 5 мм, сверху 20 мм, справа и снизу 5 мм.
+' Р”Р»СЏ Р»РёСЃС‚Р° Рђ4 РєРЅРёР¶РЅРѕР№ РѕСЂРёРµРЅС‚Р°С†РёРё:
+'   СЂР°РјРєР°: СЃР»РµРІР° 20 РјРј, СЃРїСЂР°РІР°/СЃРІРµСЂС…Сѓ/СЃРЅРёР·Сѓ 5 РјРј;
+'   РѕСЃРЅРѕРІРЅР°СЏ РЅР°РґРїРёСЃСЊ Р·Р°РЅРёРјР°РµС‚ РІСЃСЋ С€РёСЂРёРЅСѓ СЂР°РјРєРё: 185 РјРј.
+' Р”Р»СЏ Р»РёСЃС‚Р° Рђ4 Р°Р»СЊР±РѕРјРЅРѕР№ РѕСЂРёРµРЅС‚Р°С†РёРё РїРѕ СЃС…РµРјРµ Р“РћРЎРў Р  2.106-2019:
+'   СЂР°РјРєР°: СЃР»РµРІР° 5 РјРј, СЃРІРµСЂС…Сѓ 20 РјРј, СЃРїСЂР°РІР° Рё СЃРЅРёР·Сѓ 5 РјРј.
 '
-' Имена редактируемых текстов начинаются с GOSTF2_Text_.
-' Скрипт можно запускать как обычный CATScript (CATMain), а также
-' использовать как макрос основной надписи через процедуры CATDrw_*.
+' РРјРµРЅР° СЂРµРґР°РєС‚РёСЂСѓРµРјС‹С… С‚РµРєСЃС‚РѕРІ РЅР°С‡РёРЅР°СЋС‚СЃСЏ СЃ GOSTF2_Text_.
+' РЎРєСЂРёРїС‚ РјРѕР¶РЅРѕ Р·Р°РїСѓСЃРєР°С‚СЊ РєР°Рє РѕР±С‹С‡РЅС‹Р№ CATScript (CATMain), Р° С‚Р°РєР¶Рµ
+' РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ РєР°Рє РјР°РєСЂРѕСЃ РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃРё С‡РµСЂРµР· РїСЂРѕС†РµРґСѓСЂС‹ CATDrw_*.
 '
-' ВАЖНО: перед производственным применением проверьте результат на
-' вашей версии CATIA V5, в вашем Drafting Standard и на тестовом CATDrawing.
+' Р’РђР–РќРћ: РїРµСЂРµРґ РїСЂРѕРёР·РІРѕРґСЃС‚РІРµРЅРЅС‹Рј РїСЂРёРјРµРЅРµРЅРёРµРј РїСЂРѕРІРµСЂСЊС‚Рµ СЂРµР·СѓР»СЊС‚Р°С‚ РЅР°
+' РІР°С€РµР№ РІРµСЂСЃРёРё CATIA V5, РІ РІР°С€РµРј Drafting Standard Рё РЅР° С‚РµСЃС‚РѕРІРѕРј CATDrawing.
 
 Public ActiveDoc
 Public Sheets
@@ -34,18 +34,18 @@ Public Texts
 Public Fact
 Public Selection
 
-' Кэш личных данных из настроек ЕСКД.
+' РљСЌС€ Р»РёС‡РЅС‹С… РґР°РЅРЅС‹С… РёР· РЅР°СЃС‚СЂРѕРµРє Р•РЎРљР”.
 Public EskdSettingsCache
 Public EskdSettingsCacheLoaded
 Public EskdSettingsLoadDetails
 
 Const MACRO_ID = "GOST_R_2_104_2023_Form2"
 
-' --- Настройки --------------------------------------------------------------
+' --- РќР°СЃС‚СЂРѕР№РєРё --------------------------------------------------------------
 Const AUTO_FILL_DEVELOPER         = False
 Const AUTO_FILL_DATE              = False
 
-' Использовать личные данные из Сервис -> Параметры -> ЕСКД -> Основная надпись.
+' РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ Р»РёС‡РЅС‹Рµ РґР°РЅРЅС‹Рµ РёР· РЎРµСЂРІРёСЃ -> РџР°СЂР°РјРµС‚СЂС‹ -> Р•РЎРљР” -> РћСЃРЅРѕРІРЅР°СЏ РЅР°РґРїРёСЃСЊ.
 Const USE_ESKD_PERSONAL_SETTINGS   = True
 Const ESKD_SETTINGS_REPOSITORY     = "ESKDSettings"
 
@@ -54,27 +54,27 @@ Const DEFAULT_DOCUMENT_NUMBER     = ""
 Const DEFAULT_ORGANIZATION        = ""
 Const DEFAULT_VERSION             = ""
 
-' --- Размеры листовой рамки, мм ---------------------------------------------
+' --- Р Р°Р·РјРµСЂС‹ Р»РёСЃС‚РѕРІРѕР№ СЂР°РјРєРё, РјРј ---------------------------------------------
 Const FRAME_MARGIN_LEFT   = 20.0
 Const FRAME_MARGIN_RIGHT  = 5.0
 Const FRAME_MARGIN_TOP    = 5.0
 Const FRAME_MARGIN_BOTTOM = 5.0
 
-' Для А4 в альбомной ориентации поля слева и сверху меняются местами.
+' Р”Р»СЏ Рђ4 РІ Р°Р»СЊР±РѕРјРЅРѕР№ РѕСЂРёРµРЅС‚Р°С†РёРё РїРѕР»СЏ СЃР»РµРІР° Рё СЃРІРµСЂС…Сѓ РјРµРЅСЏСЋС‚СЃСЏ РјРµСЃС‚Р°РјРё.
 Const FRAME_MARGIN_LEFT_A4_LANDSCAPE = 5.0
 Const FRAME_MARGIN_TOP_A4_LANDSCAPE  = 20.0
 
-' --- Размеры формы 2, мм -----------------------------------------------------
+' --- Р Р°Р·РјРµСЂС‹ С„РѕСЂРјС‹ 2, РјРј -----------------------------------------------------
 Const TB_WIDTH       = 185.0
-Const TB_BASE_HEIGHT  = 40.0  ' Высота основной надписи над нижней рамкой
-Const TB_TOTAL_HEIGHT = 45.0  ' 40 мм над рамкой + нижнее поле 5 мм
+Const TB_BASE_HEIGHT  = 40.0  ' Р’С‹СЃРѕС‚Р° РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃРё РЅР°Рґ РЅРёР¶РЅРµР№ СЂР°РјРєРѕР№
+Const TB_TOTAL_HEIGHT = 45.0  ' 40 РјРј РЅР°Рґ СЂР°РјРєРѕР№ + РЅРёР¶РЅРµРµ РїРѕР»Рµ 5 РјРј
 Const TB_OPTION_TOP   = 40.0
 
 '=============================================================================
-' Точка входа при обычном запуске CATScript
+' РўРѕС‡РєР° РІС…РѕРґР° РїСЂРё РѕР±С‹С‡РЅРѕРј Р·Р°РїСѓСЃРєРµ CATScript
 '=============================================================================
 ' =====================================================================================
-' Контекст Drafting / Layout2D
+' РљРѕРЅС‚РµРєСЃС‚ Drafting / Layout2D
 ' =====================================================================================
 
 Function CATResolveTargetSheet()
@@ -84,7 +84,7 @@ Function CATResolveTargetSheet()
 
   Set resolvedSheet = Nothing
 
-  ' При запуске как штатного макроса основной надписи CATIA передает targetSheet.
+  ' РџСЂРё Р·Р°РїСѓСЃРєРµ РєР°Рє С€С‚Р°С‚РЅРѕРіРѕ РјР°РєСЂРѕСЃР° РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃРё CATIA РїРµСЂРµРґР°РµС‚ targetSheet.
   On Error Resume Next
   Set resolvedSheet = targetSheet
   Err.Clear
@@ -103,12 +103,12 @@ Function CATResolveTargetSheet()
     Exit Function
   End If
 
-  ' Обычный CATDrawing.
+  ' РћР±С‹С‡РЅС‹Р№ CATDrawing.
   If TypeName(doc) = "DrawingDocument" Then
     Set resolvedSheet = doc.Sheets.ActiveSheet
   End If
 
-  ' 2D Layout for 3D Design находится в PartDocument.
+  ' 2D Layout for 3D Design РЅР°С…РѕРґРёС‚СЃСЏ РІ PartDocument.
   If resolvedSheet Is Nothing Then
     Set layoutRoot = doc.Part.GetItem("CATLayoutRoot")
     If layoutRoot Is Nothing Then Set layoutRoot = doc.Part.GetItem("CATLayout2DRoot")
@@ -150,8 +150,8 @@ Function IsCountedSheet(candidateSheet)
 
   IsCountedSheet = True
 
-  ' У DrawingSheet исключаем detail sheets.
-  ' У Layout2DSheet свойства IsDetail может не быть — тогда лист считается обычным.
+  ' РЈ DrawingSheet РёСЃРєР»СЋС‡Р°РµРј detail sheets.
+  ' РЈ Layout2DSheet СЃРІРѕР№СЃС‚РІР° IsDetail РјРѕР¶РµС‚ РЅРµ Р±С‹С‚СЊ вЂ” С‚РѕРіРґР° Р»РёСЃС‚ СЃС‡РёС‚Р°РµС‚СЃСЏ РѕР±С‹С‡РЅС‹Рј.
   On Error Resume Next
   isDetailSheet = candidateSheet.IsDetail
   If Err.Number = 0 Then
@@ -165,7 +165,7 @@ End Function
 
 
 ' =====================================================================================
-' Параметры документа и связи с текстами рамки
+' РџР°СЂР°РјРµС‚СЂС‹ РґРѕРєСѓРјРµРЅС‚Р° Рё СЃРІСЏР·Рё СЃ С‚РµРєСЃС‚Р°РјРё СЂР°РјРєРё
 ' =====================================================================================
 
 Function GetFrameParameters()
@@ -271,10 +271,10 @@ Sub SetFrameStringEnumerateValues(parameterName, defaultValue, valuesArray)
   If Err.Number = 0 Then
     currentValue = CStr(parameterObject.Value)
 
-    ' Превращаем строковый параметр в параметр с перечнем допустимых значений.
+    ' РџСЂРµРІСЂР°С‰Р°РµРј СЃС‚СЂРѕРєРѕРІС‹Р№ РїР°СЂР°РјРµС‚СЂ РІ РїР°СЂР°РјРµС‚СЂ СЃ РїРµСЂРµС‡РЅРµРј РґРѕРїСѓСЃС‚РёРјС‹С… Р·РЅР°С‡РµРЅРёР№.
     parameterObject.SetEnumerateValues valuesArray
 
-    ' Текущее значение сохраняем, если оно входит в допустимый список.
+    ' РўРµРєСѓС‰РµРµ Р·РЅР°С‡РµРЅРёРµ СЃРѕС…СЂР°РЅСЏРµРј, РµСЃР»Рё РѕРЅРѕ РІС…РѕРґРёС‚ РІ РґРѕРїСѓСЃС‚РёРјС‹Р№ СЃРїРёСЃРѕРє.
     If Not IsStringInArray(currentValue, valuesArray) Then
       currentValue = CStr(defaultValue)
     End If
@@ -290,16 +290,16 @@ End Sub
 Sub ConfigureLiteraEnumerateParameter(parameterName)
   Dim literaValues
 
-  ' Основное значение литеры выбирается отдельно от нижнего индекса.
+  ' РћСЃРЅРѕРІРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ Р»РёС‚РµСЂС‹ РІС‹Р±РёСЂР°РµС‚СЃСЏ РѕС‚РґРµР»СЊРЅРѕ РѕС‚ РЅРёР¶РЅРµРіРѕ РёРЅРґРµРєСЃР°.
   literaValues = Array( _
       " ", _
-      "П", _
-      "Э", _
-      "Т", _
-      "О", _
-      "А", _
-      "Б", _
-      "И")
+      "Рџ", _
+      "Р­", _
+      "Рў", _
+      "Рћ", _
+      "Рђ", _
+      "Р‘", _
+      "Р")
 
   SetFrameStringEnumerateValues parameterName, " ", literaValues
 End Sub
@@ -333,8 +333,8 @@ Sub LoadEskdSettingsCache()
   On Error Resume Next
   Set EskdSettingsCache = CreateObject("Scripting.Dictionary")
   If Err.Number <> 0 Then
-    EskdSettingsLoadDetails = "Не удалось создать Scripting.Dictionary: " & _
-        CStr(Err.Number) & " — " & Err.Description
+    EskdSettingsLoadDetails = "РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕР·РґР°С‚СЊ Scripting.Dictionary: " & _
+        CStr(Err.Number) & " вЂ” " & Err.Description
     Err.Clear
     On Error GoTo 0
     Exit Sub
@@ -344,17 +344,17 @@ Sub LoadEskdSettingsCache()
 
   AddEmptyEskdSettingsKeys
 
-  ' Сначала используем штатный Automation API. Он работает только для
-  ' репозиториев, зарегистрированных в коллекции SettingControllers.
+  ' РЎРЅР°С‡Р°Р»Р° РёСЃРїРѕР»СЊР·СѓРµРј С€С‚Р°С‚РЅС‹Р№ Automation API. РћРЅ СЂР°Р±РѕС‚Р°РµС‚ С‚РѕР»СЊРєРѕ РґР»СЏ
+  ' СЂРµРїРѕР·РёС‚РѕСЂРёРµРІ, Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅРЅС‹С… РІ РєРѕР»Р»РµРєС†РёРё SettingControllers.
   loaded = TryLoadEskdSettingsViaAutomation()
 
-  ' Репозиторий SSP ESKDSettings создан собственным CAA-компонентом и в
-  ' CATIA V5 B23 может отсутствовать в Automation-коллекции. В этом случае
-  ' экспортируем его штатным CATBatGenXMLSet и читаем полученный XML.
+  ' Р РµРїРѕР·РёС‚РѕСЂРёР№ SSP ESKDSettings СЃРѕР·РґР°РЅ СЃРѕР±СЃС‚РІРµРЅРЅС‹Рј CAA-РєРѕРјРїРѕРЅРµРЅС‚РѕРј Рё РІ
+  ' CATIA V5 B23 РјРѕР¶РµС‚ РѕС‚СЃСѓС‚СЃС‚РІРѕРІР°С‚СЊ РІ Automation-РєРѕР»Р»РµРєС†РёРё. Р’ СЌС‚РѕРј СЃР»СѓС‡Р°Рµ
+  ' СЌРєСЃРїРѕСЂС‚РёСЂСѓРµРј РµРіРѕ С€С‚Р°С‚РЅС‹Рј CATBatGenXMLSet Рё С‡РёС‚Р°РµРј РїРѕР»СѓС‡РµРЅРЅС‹Р№ XML.
   If Not loaded Then loaded = TryLoadEskdSettingsViaXmlBatch()
 
   If Not loaded And Trim(CStr(EskdSettingsLoadDetails)) = "" Then
-    EskdSettingsLoadDetails = "Не удалось прочитать репозиторий ESKDSettings."
+    EskdSettingsLoadDetails = "РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ СЂРµРїРѕР·РёС‚РѕСЂРёР№ ESKDSettings."
   End If
 End Sub
 
@@ -411,8 +411,8 @@ Function TryLoadEskdSettingsViaAutomation()
   On Error Resume Next
   Set settingControllers = CATIA.SettingControllers
   If Err.Number <> 0 Then
-    EskdSettingsLoadDetails = "CATIA.SettingControllers недоступен: " & _
-        CStr(Err.Number) & " — " & Err.Description
+    EskdSettingsLoadDetails = "CATIA.SettingControllers РЅРµРґРѕСЃС‚СѓРїРµРЅ: " & _
+        CStr(Err.Number) & " вЂ” " & Err.Description
     Err.Clear
     On Error GoTo 0
     Exit Function
@@ -432,25 +432,25 @@ Function TryLoadEskdSettingsViaAutomation()
           EskdSettingsCache.Item(CStr(settingNames(settingIndex))) = CStr(settingValue)
           readCount = readCount + 1
         Else
-          lastError = CStr(Err.Number) & " — " & Err.Description
+          lastError = CStr(Err.Number) & " вЂ” " & Err.Description
         End If
       Next
 
       If readCount > 0 Then
         TryLoadEskdSettingsViaAutomation = True
-        EskdSettingsLoadDetails = "Настройки прочитаны через SettingControllers.Item(""" & _
+        EskdSettingsLoadDetails = "РќР°СЃС‚СЂРѕР№РєРё РїСЂРѕС‡РёС‚Р°РЅС‹ С‡РµСЂРµР· SettingControllers.Item(""" & _
             CStr(repositoryNames(repositoryIndex)) & """)."
         Exit For
       End If
     Else
-      lastError = CStr(Err.Number) & " — " & Err.Description
+      lastError = CStr(Err.Number) & " вЂ” " & Err.Description
     End If
   Next
 
   If Not TryLoadEskdSettingsViaAutomation Then
-    EskdSettingsLoadDetails = "Репозиторий SSP не доступен через Automation SettingControllers."
+    EskdSettingsLoadDetails = "Р РµРїРѕР·РёС‚РѕСЂРёР№ SSP РЅРµ РґРѕСЃС‚СѓРїРµРЅ С‡РµСЂРµР· Automation SettingControllers."
     If Trim(lastError) <> "" Then EskdSettingsLoadDetails = EskdSettingsLoadDetails & _
-        " Последняя ошибка: " & lastError
+        " РџРѕСЃР»РµРґРЅСЏСЏ РѕС€РёР±РєР°: " & lastError
   End If
 
   Err.Clear
@@ -484,8 +484,8 @@ Function TryLoadEskdSettingsViaXmlBatch()
   Set shell = CreateObject("WScript.Shell")
   If Err.Number <> 0 Then
     EskdSettingsLoadDetails = oldDetails & Chr(13) & _
-        "Не удалось создать FileSystemObject/WScript.Shell: " & _
-        CStr(Err.Number) & " — " & Err.Description
+        "РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕР·РґР°С‚СЊ FileSystemObject/WScript.Shell: " & _
+        CStr(Err.Number) & " вЂ” " & Err.Description
     Err.Clear
     On Error GoTo 0
     Exit Function
@@ -494,7 +494,7 @@ Function TryLoadEskdSettingsViaXmlBatch()
   generatorPath = FindCatBatGenXMLSet(fso)
   If Trim(generatorPath) = "" Then
     EskdSettingsLoadDetails = oldDetails & Chr(13) & _
-        "Не найден CATBatGenXMLSet.exe в CATInstallPath, CATDLLPath или PATH."
+        "РќРµ РЅР°Р№РґРµРЅ CATBatGenXMLSet.exe РІ CATInstallPath, CATDLLPath РёР»Рё PATH."
     On Error GoTo 0
     Exit Function
   End If
@@ -502,7 +502,7 @@ Function TryLoadEskdSettingsViaXmlBatch()
   outputFolder = BuildEskdSettingsTempFolder(fso)
   If Trim(outputFolder) = "" Then
     EskdSettingsLoadDetails = oldDetails & Chr(13) & _
-        "Не удалось создать временную папку для XML настроек."
+        "РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕР·РґР°С‚СЊ РІСЂРµРјРµРЅРЅСѓСЋ РїР°РїРєСѓ РґР»СЏ XML РЅР°СЃС‚СЂРѕРµРє."
     On Error GoTo 0
     Exit Function
   End If
@@ -515,8 +515,8 @@ Function TryLoadEskdSettingsViaXmlBatch()
   exitCode = shell.Run(commandLine, 0, True)
   If Err.Number <> 0 Then
     EskdSettingsLoadDetails = oldDetails & Chr(13) & _
-        "Ошибка запуска CATBatGenXMLSet: " & CStr(Err.Number) & _
-        " — " & Err.Description & Chr(13) & commandLine
+        "РћС€РёР±РєР° Р·Р°РїСѓСЃРєР° CATBatGenXMLSet: " & CStr(Err.Number) & _
+        " вЂ” " & Err.Description & Chr(13) & commandLine
     CleanupEskdSettingsTemp fso, outputFolder
     Err.Clear
     On Error GoTo 0
@@ -525,8 +525,8 @@ Function TryLoadEskdSettingsViaXmlBatch()
 
   If Not fso.FileExists(xmlPath) Then
     EskdSettingsLoadDetails = oldDetails & Chr(13) & _
-        "CATBatGenXMLSet завершился с кодом " & CStr(exitCode) & _
-        ", но файл не создан: " & xmlPath
+        "CATBatGenXMLSet Р·Р°РІРµСЂС€РёР»СЃСЏ СЃ РєРѕРґРѕРј " & CStr(exitCode) & _
+        ", РЅРѕ С„Р°Р№Р» РЅРµ СЃРѕР·РґР°РЅ: " & xmlPath
     CleanupEskdSettingsTemp fso, outputFolder
     On Error GoTo 0
     Exit Function
@@ -535,7 +535,7 @@ Function TryLoadEskdSettingsViaXmlBatch()
   Set xmlDocument = CreateXmlDomDocument()
   If xmlDocument Is Nothing Then
     EskdSettingsLoadDetails = oldDetails & Chr(13) & _
-        "Не удалось создать MSXML DOMDocument."
+        "РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕР·РґР°С‚СЊ MSXML DOMDocument."
     CleanupEskdSettingsTemp fso, outputFolder
     On Error GoTo 0
     Exit Function
@@ -545,13 +545,13 @@ Function TryLoadEskdSettingsViaXmlBatch()
 
   Err.Clear
   If Not xmlDocument.Load(xmlPath) Then
-    parseDetails = "Строка " & CStr(xmlDocument.parseError.Line) & _
+    parseDetails = "РЎС‚СЂРѕРєР° " & CStr(xmlDocument.parseError.Line) & _
         ": " & CStr(xmlDocument.parseError.reason)
 
-    ' На ошибке XML не удаляем: путь можно открыть и прислать для диагностики.
+    ' РќР° РѕС€РёР±РєРµ XML РЅРµ СѓРґР°Р»СЏРµРј: РїСѓС‚СЊ РјРѕР¶РЅРѕ РѕС‚РєСЂС‹С‚СЊ Рё РїСЂРёСЃР»Р°С‚СЊ РґР»СЏ РґРёР°РіРЅРѕСЃС‚РёРєРё.
     EskdSettingsLoadDetails = oldDetails & Chr(13) & _
-        "Не удалось прочитать XML: " & xmlPath & Chr(13) & parseDetails & Chr(13) & _
-        "XML сохранён для диагностики."
+        "РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ XML: " & xmlPath & Chr(13) & parseDetails & Chr(13) & _
+        "XML СЃРѕС…СЂР°РЅС‘РЅ РґР»СЏ РґРёР°РіРЅРѕСЃС‚РёРєРё."
     Err.Clear
     On Error GoTo 0
     Exit Function
@@ -572,13 +572,13 @@ Function TryLoadEskdSettingsViaXmlBatch()
 
   If loadedCount > 0 Then
     TryLoadEskdSettingsViaXmlBatch = True
-    EskdSettingsLoadDetails = "Настройки прочитаны из ESKDSettings.CATSettings " & _
-        "через CATBatGenXMLSet. Найдено полей: " & CStr(loadedCount) & "."
+    EskdSettingsLoadDetails = "РќР°СЃС‚СЂРѕР№РєРё РїСЂРѕС‡РёС‚Р°РЅС‹ РёР· ESKDSettings.CATSettings " & _
+        "С‡РµСЂРµР· CATBatGenXMLSet. РќР°Р№РґРµРЅРѕ РїРѕР»РµР№: " & CStr(loadedCount) & "."
     CleanupEskdSettingsTemp fso, outputFolder
   Else
     EskdSettingsLoadDetails = oldDetails & Chr(13) & _
-        "XML создан и прочитан, но нужные поля не найдены: " & xmlPath & Chr(13) & _
-        "XML сохранён для диагностики."
+        "XML СЃРѕР·РґР°РЅ Рё РїСЂРѕС‡РёС‚Р°РЅ, РЅРѕ РЅСѓР¶РЅС‹Рµ РїРѕР»СЏ РЅРµ РЅР°Р№РґРµРЅС‹: " & xmlPath & Chr(13) & _
+        "XML СЃРѕС…СЂР°РЅС‘РЅ РґР»СЏ РґРёР°РіРЅРѕСЃС‚РёРєРё."
   End If
 
   Err.Clear
@@ -587,10 +587,10 @@ End Function
 
 
 Sub ConfigureXmlDomDocument(xmlDocument)
-  ' MSXML 6.0 по умолчанию запрещает любой DOCTYPE и выдаёт:
-  ' «DTD запрещен». CATBatGenXMLSet добавляет DOCTYPE во вторую строку,
-  ' поэтому для локального XML разрешаем сам DTD, но не загружаем
-  ' внешние сущности и не выполняем проверку по DTD.
+  ' MSXML 6.0 РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ Р·Р°РїСЂРµС‰Р°РµС‚ Р»СЋР±РѕР№ DOCTYPE Рё РІС‹РґР°С‘С‚:
+  ' В«DTD Р·Р°РїСЂРµС‰РµРЅВ». CATBatGenXMLSet РґРѕР±Р°РІР»СЏРµС‚ DOCTYPE РІРѕ РІС‚РѕСЂСѓСЋ СЃС‚СЂРѕРєСѓ,
+  ' РїРѕСЌС‚РѕРјСѓ РґР»СЏ Р»РѕРєР°Р»СЊРЅРѕРіРѕ XML СЂР°Р·СЂРµС€Р°РµРј СЃР°Рј DTD, РЅРѕ РЅРµ Р·Р°РіСЂСѓР¶Р°РµРј
+  ' РІРЅРµС€РЅРёРµ СЃСѓС‰РЅРѕСЃС‚Рё Рё РЅРµ РІС‹РїРѕР»РЅСЏРµРј РїСЂРѕРІРµСЂРєСѓ РїРѕ DTD.
   On Error Resume Next
   xmlDocument.async = False
   xmlDocument.validateOnParse = False
@@ -615,8 +615,8 @@ Function ReadEskdSettingValueFromXml(xmlDocument, settingName, settingFound)
 
   On Error Resume Next
 
-  ' Основной формат CATBatGenXMLSet:
-  ' <Attribute Name="DeveloperValue"><Value>Ивашин</Value></Attribute>
+  ' РћСЃРЅРѕРІРЅРѕР№ С„РѕСЂРјР°С‚ CATBatGenXMLSet:
+  ' <Attribute Name="DeveloperValue"><Value>РРІР°С€РёРЅ</Value></Attribute>
   Set settingNode = xmlDocument.selectSingleNode( _
       "//*[@Name='" & CStr(settingName) & "']")
 
@@ -626,7 +626,7 @@ Function ReadEskdSettingValueFromXml(xmlDocument, settingName, settingFound)
         "//*[@name='" & CStr(settingName) & "']")
   End If
 
-  ' Запасной формат: имя настройки является именем XML-элемента.
+  ' Р—Р°РїР°СЃРЅРѕР№ С„РѕСЂРјР°С‚: РёРјСЏ РЅР°СЃС‚СЂРѕР№РєРё СЏРІР»СЏРµС‚СЃСЏ РёРјРµРЅРµРј XML-СЌР»РµРјРµРЅС‚Р°.
   If settingNode Is Nothing Then
     Err.Clear
     Set settingNode = xmlDocument.selectSingleNode( _
@@ -690,7 +690,7 @@ Function FindCatBatGenXMLSet(fso)
     End If
   Next
 
-  ' Последний вариант: команда может быть доступна через PATH.
+  ' РџРѕСЃР»РµРґРЅРёР№ РІР°СЂРёР°РЅС‚: РєРѕРјР°РЅРґР° РјРѕР¶РµС‚ Р±С‹С‚СЊ РґРѕСЃС‚СѓРїРЅР° С‡РµСЂРµР· PATH.
   FindCatBatGenXMLSet = "CATBatGenXMLSet.exe"
 
   Err.Clear
@@ -818,8 +818,8 @@ Sub EnsureFrameStringParameterFromEskdSetting(parameterName, settingAttributeNam
 
   EnsureFrameStringParameter parameterName, defaultValue, parameterComment
 
-  ' Настройка используется только как начальное значение.
-  ' Уже заполненный параметр документа не перезаписывается.
+  ' РќР°СЃС‚СЂРѕР№РєР° РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ С‚РѕР»СЊРєРѕ РєР°Рє РЅР°С‡Р°Р»СЊРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ.
+  ' РЈР¶Рµ Р·Р°РїРѕР»РЅРµРЅРЅС‹Р№ РїР°СЂР°РјРµС‚СЂ РґРѕРєСѓРјРµРЅС‚Р° РЅРµ РїРµСЂРµР·Р°РїРёСЃС‹РІР°РµС‚СЃСЏ.
   currentValue = GetFrameParameterValue(parameterName)
   If Trim(CStr(currentValue)) = "" And Trim(CStr(defaultValue)) <> "" Then
     SetFrameParameterValue parameterName, defaultValue
@@ -833,60 +833,60 @@ Function CATEnsureFrameParameters()
   Set params = GetFrameParameters()
   If params Is Nothing Then
     CATEnsureFrameParameters = False
-    MsgBox "Не удалось получить коллекцию параметров активного документа." & Chr(13) & _
-           "Рамка не будет создана без параметрических связей.", _
-           16, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РќРµ СѓРґР°Р»РѕСЃСЊ РїРѕР»СѓС‡РёС‚СЊ РєРѕР»Р»РµРєС†РёСЋ РїР°СЂР°РјРµС‚СЂРѕРІ Р°РєС‚РёРІРЅРѕРіРѕ РґРѕРєСѓРјРµРЅС‚Р°." & Chr(13) & _
+           "Р Р°РјРєР° РЅРµ Р±СѓРґРµС‚ СЃРѕР·РґР°РЅР° Р±РµР· РїР°СЂР°РјРµС‚СЂРёС‡РµСЃРєРёС… СЃРІСЏР·РµР№.", _
+           16, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Function
   End If
 
-  EnsureFrameStringParameter "Название организации", "Название организации", _
-      "Наименование организации, разработавшей или выпустившей документ."
-  EnsureFrameStringParameter "Обозначение документа", "Обозначение документа", _
-      "Обозначение конструкторского документа."
-  EnsureFrameStringParameter "Наименование документа", "Наименование документа.", _
-      "Наименование документа или изделия."
-  EnsureFrameStringParameter "Тип документа", "Тип документа", _
-      "Наименование вида документа."
-  EnsureFrameStringParameter "Версия документа", "", _
-      "Номер версии электронного документа."
+  EnsureFrameStringParameter "РќР°Р·РІР°РЅРёРµ РѕСЂРіР°РЅРёР·Р°С†РёРё", "РќР°Р·РІР°РЅРёРµ РѕСЂРіР°РЅРёР·Р°С†РёРё", _
+      "РќР°РёРјРµРЅРѕРІР°РЅРёРµ РѕСЂРіР°РЅРёР·Р°С†РёРё, СЂР°Р·СЂР°Р±РѕС‚Р°РІС€РµР№ РёР»Рё РІС‹РїСѓСЃС‚РёРІС€РµР№ РґРѕРєСѓРјРµРЅС‚."
+  EnsureFrameStringParameter "РћР±РѕР·РЅР°С‡РµРЅРёРµ РґРѕРєСѓРјРµРЅС‚Р°", "РћР±РѕР·РЅР°С‡РµРЅРёРµ РґРѕРєСѓРјРµРЅС‚Р°", _
+      "РћР±РѕР·РЅР°С‡РµРЅРёРµ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂСЃРєРѕРіРѕ РґРѕРєСѓРјРµРЅС‚Р°."
+  EnsureFrameStringParameter "РќР°РёРјРµРЅРѕРІР°РЅРёРµ РґРѕРєСѓРјРµРЅС‚Р°", "РќР°РёРјРµРЅРѕРІР°РЅРёРµ РґРѕРєСѓРјРµРЅС‚Р°.", _
+      "РќР°РёРјРµРЅРѕРІР°РЅРёРµ РґРѕРєСѓРјРµРЅС‚Р° РёР»Рё РёР·РґРµР»РёСЏ."
+  EnsureFrameStringParameter "РўРёРї РґРѕРєСѓРјРµРЅС‚Р°", "РўРёРї РґРѕРєСѓРјРµРЅС‚Р°", _
+      "РќР°РёРјРµРЅРѕРІР°РЅРёРµ РІРёРґР° РґРѕРєСѓРјРµРЅС‚Р°."
+  EnsureFrameStringParameter "Р’РµСЂСЃРёСЏ РґРѕРєСѓРјРµРЅС‚Р°", "", _
+      "РќРѕРјРµСЂ РІРµСЂСЃРёРё СЌР»РµРєС‚СЂРѕРЅРЅРѕРіРѕ РґРѕРєСѓРјРµРЅС‚Р°."
 
-  EnsureFrameStringParameter "Лит. значение 1", " ", _
-      "Первое значение литеры конструкторского документа."
-  EnsureFrameStringParameter "Лит. значение 2", " ", _
-      "Второе значение литеры конструкторского документа."
-  EnsureFrameStringParameter "Лит. значение 3", " ", _
-      "Третье значение литеры конструкторского документа."
+  EnsureFrameStringParameter "Р›РёС‚. Р·РЅР°С‡РµРЅРёРµ 1", " ", _
+      "РџРµСЂРІРѕРµ Р·РЅР°С‡РµРЅРёРµ Р»РёС‚РµСЂС‹ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂСЃРєРѕРіРѕ РґРѕРєСѓРјРµРЅС‚Р°."
+  EnsureFrameStringParameter "Р›РёС‚. Р·РЅР°С‡РµРЅРёРµ 2", " ", _
+      "Р’С‚РѕСЂРѕРµ Р·РЅР°С‡РµРЅРёРµ Р»РёС‚РµСЂС‹ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂСЃРєРѕРіРѕ РґРѕРєСѓРјРµРЅС‚Р°."
+  EnsureFrameStringParameter "Р›РёС‚. Р·РЅР°С‡РµРЅРёРµ 3", " ", _
+      "РўСЂРµС‚СЊРµ Р·РЅР°С‡РµРЅРёРµ Р»РёС‚РµСЂС‹ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂСЃРєРѕРіРѕ РґРѕРєСѓРјРµРЅС‚Р°."
 
-  ConfigureLiteraEnumerateParameter "Лит. значение 1"
-  ConfigureLiteraEnumerateParameter "Лит. значение 2"
-  ConfigureLiteraEnumerateParameter "Лит. значение 3"
+  ConfigureLiteraEnumerateParameter "Р›РёС‚. Р·РЅР°С‡РµРЅРёРµ 1"
+  ConfigureLiteraEnumerateParameter "Р›РёС‚. Р·РЅР°С‡РµРЅРёРµ 2"
+  ConfigureLiteraEnumerateParameter "Р›РёС‚. Р·РЅР°С‡РµРЅРёРµ 3"
 
-  EnsureFrameStringParameterFromEskdSetting "Разработал", "DeveloperValue", _
-      "Фамилия разработчика документа."
-  EnsureFrameStringParameterFromEskdSetting "Проверил", "TesterValue", _
-      "Фамилия проверившего документ."
-  EnsureFrameStringParameterFromEskdSetting "Характер работ подписывающего КД", _
+  EnsureFrameStringParameterFromEskdSetting "Р Р°Р·СЂР°Р±РѕС‚Р°Р»", "DeveloperValue", _
+      "Р¤Р°РјРёР»РёСЏ СЂР°Р·СЂР°Р±РѕС‚С‡РёРєР° РґРѕРєСѓРјРµРЅС‚Р°."
+  EnsureFrameStringParameterFromEskdSetting "РџСЂРѕРІРµСЂРёР»", "TesterValue", _
+      "Р¤Р°РјРёР»РёСЏ РїСЂРѕРІРµСЂРёРІС€РµРіРѕ РґРѕРєСѓРјРµРЅС‚."
+  EnsureFrameStringParameterFromEskdSetting "РҐР°СЂР°РєС‚РµСЂ СЂР°Р±РѕС‚ РїРѕРґРїРёСЃС‹РІР°СЋС‰РµРіРѕ РљР”", _
       "VariousTitleValue", _
-      "Характер работы лица в дополнительной строке основной надписи."
-  EnsureFrameStringParameterFromEskdSetting "Фамилия подп. КД", _
+      "РҐР°СЂР°РєС‚РµСЂ СЂР°Р±РѕС‚С‹ Р»РёС†Р° РІ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕР№ СЃС‚СЂРѕРєРµ РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃРё."
+  EnsureFrameStringParameterFromEskdSetting "Р¤Р°РјРёР»РёСЏ РїРѕРґРї. РљР”", _
       "VariousNameValue", _
-      "Фамилия лица, подписывающего КД в дополнительной строке."
-  EnsureFrameStringParameterFromEskdSetting "Нормоконтролер", "ControlerValue", _
-      "Фамилия нормоконтролера."
-  EnsureFrameStringParameterFromEskdSetting "Утвердил", "ValidatorValue", _
-      "Фамилия утвердившего документ."
+      "Р¤Р°РјРёР»РёСЏ Р»РёС†Р°, РїРѕРґРїРёСЃС‹РІР°СЋС‰РµРіРѕ РљР” РІ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕР№ СЃС‚СЂРѕРєРµ."
+  EnsureFrameStringParameterFromEskdSetting "РќРѕСЂРјРѕРєРѕРЅС‚СЂРѕР»РµСЂ", "ControlerValue", _
+      "Р¤Р°РјРёР»РёСЏ РЅРѕСЂРјРѕРєРѕРЅС‚СЂРѕР»РµСЂР°."
+  EnsureFrameStringParameterFromEskdSetting "РЈС‚РІРµСЂРґРёР»", "ValidatorValue", _
+      "Р¤Р°РјРёР»РёСЏ СѓС‚РІРµСЂРґРёРІС€РµРіРѕ РґРѕРєСѓРјРµРЅС‚."
 
-  EnsureFrameStringParameter "Инв. № подл.", "", "Инвентарный номер подлинника."
-  EnsureFrameStringParameter "Подп. и дата инв. подл.", "", _
-      "Подпись и дата регистрации подлинника."
-  EnsureFrameStringParameter "Взам. инв. №", "", _
-      "Инвентарный номер заменяемого подлинника."
-  EnsureFrameStringParameter "Инв. № дубл.", "", "Инвентарный номер дубликата."
-  EnsureFrameStringParameter "Подп. и дата инв. дубл.", "", _
-      "Подпись и дата регистрации дубликата."
-  EnsureFrameStringParameter "Справ. №", "", "Справочные сведения о документе."
-  EnsureFrameStringParameter "Перв. примен.", "", _
-      "Обозначение документа первичного применения."
+  EnsureFrameStringParameter "РРЅРІ. в„– РїРѕРґР».", "", "РРЅРІРµРЅС‚Р°СЂРЅС‹Р№ РЅРѕРјРµСЂ РїРѕРґР»РёРЅРЅРёРєР°."
+  EnsureFrameStringParameter "РџРѕРґРї. Рё РґР°С‚Р° РёРЅРІ. РїРѕРґР».", "", _
+      "РџРѕРґРїРёСЃСЊ Рё РґР°С‚Р° СЂРµРіРёСЃС‚СЂР°С†РёРё РїРѕРґР»РёРЅРЅРёРєР°."
+  EnsureFrameStringParameter "Р’Р·Р°Рј. РёРЅРІ. в„–", "", _
+      "РРЅРІРµРЅС‚Р°СЂРЅС‹Р№ РЅРѕРјРµСЂ Р·Р°РјРµРЅСЏРµРјРѕРіРѕ РїРѕРґР»РёРЅРЅРёРєР°."
+  EnsureFrameStringParameter "РРЅРІ. в„– РґСѓР±Р».", "", "РРЅРІРµРЅС‚Р°СЂРЅС‹Р№ РЅРѕРјРµСЂ РґСѓР±Р»РёРєР°С‚Р°."
+  EnsureFrameStringParameter "РџРѕРґРї. Рё РґР°С‚Р° РёРЅРІ. РґСѓР±Р».", "", _
+      "РџРѕРґРїРёСЃСЊ Рё РґР°С‚Р° СЂРµРіРёСЃС‚СЂР°С†РёРё РґСѓР±Р»РёРєР°С‚Р°."
+  EnsureFrameStringParameter "РЎРїСЂР°РІ. в„–", "", "РЎРїСЂР°РІРѕС‡РЅС‹Рµ СЃРІРµРґРµРЅРёСЏ Рѕ РґРѕРєСѓРјРµРЅС‚Рµ."
+  EnsureFrameStringParameter "РџРµСЂРІ. РїСЂРёРјРµРЅ.", "", _
+      "РћР±РѕР·РЅР°С‡РµРЅРёРµ РґРѕРєСѓРјРµРЅС‚Р° РїРµСЂРІРёС‡РЅРѕРіРѕ РїСЂРёРјРµРЅРµРЅРёСЏ."
 
   CATEnsureFrameParameters = True
 End Function
@@ -971,8 +971,8 @@ Sub LinkTextToFrameParameterNoLeadingSpace(textName, parameterName)
   Set textObject = Texts.GetItem(textName)
 
   If Err.Number = 0 Then
-    ' Параметр вставляется непосредственно в пустой DrawingText.
-    ' Временный пробел перед значением не создается.
+    ' РџР°СЂР°РјРµС‚СЂ РІСЃС‚Р°РІР»СЏРµС‚СЃСЏ РЅРµРїРѕСЃСЂРµРґСЃС‚РІРµРЅРЅРѕ РІ РїСѓСЃС‚РѕР№ DrawingText.
+    ' Р’СЂРµРјРµРЅРЅС‹Р№ РїСЂРѕР±РµР» РїРµСЂРµРґ Р·РЅР°С‡РµРЅРёРµРј РЅРµ СЃРѕР·РґР°РµС‚СЃСЏ.
     textObject.Text = ""
     textObject.InsertVariable 0, 0, parameterObject
   End If
@@ -998,8 +998,8 @@ Sub LinkLiteraValueParameter(textName, parameterName)
   Set textObject = Texts.GetItem(textName)
 
   If Err.Number = 0 Then
-    ' Для литеры не используем временный пробел.
-    ' Параметр вставляется непосредственно в пустой DrawingText.
+    ' Р”Р»СЏ Р»РёС‚РµСЂС‹ РЅРµ РёСЃРїРѕР»СЊР·СѓРµРј РІСЂРµРјРµРЅРЅС‹Р№ РїСЂРѕР±РµР».
+    ' РџР°СЂР°РјРµС‚СЂ РІСЃС‚Р°РІР»СЏРµС‚СЃСЏ РЅРµРїРѕСЃСЂРµРґСЃС‚РІРµРЅРЅРѕ РІ РїСѓСЃС‚РѕР№ DrawingText.
     textObject.Text = ""
     textObject.InsertVariable 0, 0, parameterObject
   End If
@@ -1019,13 +1019,13 @@ Sub LinkDocumentTitleParameters()
   If params Is Nothing Then Exit Sub
 
   On Error Resume Next
-  Set nameParameter = params.Item("Наименование документа")
-  Set typeParameter = params.Item("Тип документа")
+  Set nameParameter = params.Item("РќР°РёРјРµРЅРѕРІР°РЅРёРµ РґРѕРєСѓРјРµРЅС‚Р°")
+  Set typeParameter = params.Item("РўРёРї РґРѕРєСѓРјРµРЅС‚Р°")
   Set textObject = Texts.GetItem("GOSTF2_Text_DocumentTitle")
 
   If Err.Number = 0 Then
-    ' Первая строка — тип документа, вторая — наименование документа.
-    ' Используем только перевод строки, без символов-местозаполнителей X/Y.
+    ' РџРµСЂРІР°СЏ СЃС‚СЂРѕРєР° вЂ” С‚РёРї РґРѕРєСѓРјРµРЅС‚Р°, РІС‚РѕСЂР°СЏ вЂ” РЅР°РёРјРµРЅРѕРІР°РЅРёРµ РґРѕРєСѓРјРµРЅС‚Р°.
+    ' РСЃРїРѕР»СЊР·СѓРµРј С‚РѕР»СЊРєРѕ РїРµСЂРµРІРѕРґ СЃС‚СЂРѕРєРё, Р±РµР· СЃРёРјРІРѕР»РѕРІ-РјРµСЃС‚РѕР·Р°РїРѕР»РЅРёС‚РµР»РµР№ X/Y.
     textObject.Text = Chr(10)
     textObject.InsertVariable 1, 0, nameParameter
     textObject.InsertVariable 0, 0, typeParameter
@@ -1037,38 +1037,38 @@ End Sub
 
 
 Sub CATLinkBaseFrameParameters()
-  LinkTextToFrameParameter "GOSTF2_Text_Organization",   "Название организации"
-  LinkTextToFrameParameter "GOSTF2_Text_DocumentNumber", "Обозначение документа"
+  LinkTextToFrameParameter "GOSTF2_Text_Organization",   "РќР°Р·РІР°РЅРёРµ РѕСЂРіР°РЅРёР·Р°С†РёРё"
+  LinkTextToFrameParameter "GOSTF2_Text_DocumentNumber", "РћР±РѕР·РЅР°С‡РµРЅРёРµ РґРѕРєСѓРјРµРЅС‚Р°"
   LinkDocumentTitleParameters
 
-  ' Простая связь без начального пробела.
-  LinkLiteraValueParameter "GOSTF2_Text_Litera1", "Лит. значение 1"
-  LinkLiteraValueParameter "GOSTF2_Text_Litera2", "Лит. значение 2"
-  LinkLiteraValueParameter "GOSTF2_Text_Litera3", "Лит. значение 3"
+  ' РџСЂРѕСЃС‚Р°СЏ СЃРІСЏР·СЊ Р±РµР· РЅР°С‡Р°Р»СЊРЅРѕРіРѕ РїСЂРѕР±РµР»Р°.
+  LinkLiteraValueParameter "GOSTF2_Text_Litera1", "Р›РёС‚. Р·РЅР°С‡РµРЅРёРµ 1"
+  LinkLiteraValueParameter "GOSTF2_Text_Litera2", "Р›РёС‚. Р·РЅР°С‡РµРЅРёРµ 2"
+  LinkLiteraValueParameter "GOSTF2_Text_Litera3", "Р›РёС‚. Р·РЅР°С‡РµРЅРёРµ 3"
 
-  LinkTextToFrameParameter "GOSTF2_Text_DeveloperName", "Разработал"
-  LinkTextToFrameParameter "GOSTF2_Text_CheckerName",   "Проверил"
-  LinkTextToFrameParameterNoLeadingSpace "GOSTF2_Text_LabelTech", "Характер работ подписывающего КД"
-  LinkTextToFrameParameter "GOSTF2_Text_TechName",      "Фамилия подп. КД"
-  LinkTextToFrameParameter "GOSTF2_Text_NormName",      "Нормоконтролер"
-  LinkTextToFrameParameter "GOSTF2_Text_ApprovedName",  "Утвердил"
+  LinkTextToFrameParameter "GOSTF2_Text_DeveloperName", "Р Р°Р·СЂР°Р±РѕС‚Р°Р»"
+  LinkTextToFrameParameter "GOSTF2_Text_CheckerName",   "РџСЂРѕРІРµСЂРёР»"
+  LinkTextToFrameParameterNoLeadingSpace "GOSTF2_Text_LabelTech", "РҐР°СЂР°РєС‚РµСЂ СЂР°Р±РѕС‚ РїРѕРґРїРёСЃС‹РІР°СЋС‰РµРіРѕ РљР”"
+  LinkTextToFrameParameter "GOSTF2_Text_TechName",      "Р¤Р°РјРёР»РёСЏ РїРѕРґРї. РљР”"
+  LinkTextToFrameParameter "GOSTF2_Text_NormName",      "РќРѕСЂРјРѕРєРѕРЅС‚СЂРѕР»РµСЂ"
+  LinkTextToFrameParameter "GOSTF2_Text_ApprovedName",  "РЈС‚РІРµСЂРґРёР»"
 
-  LinkTextToFrameParameter "GOSTF2_LeftText_Field19", "Инв. № подл."
-  LinkTextToFrameParameter "GOSTF2_LeftText_Field20", "Подп. и дата инв. подл."
-  LinkTextToFrameParameter "GOSTF2_LeftText_Field21", "Взам. инв. №"
-  LinkTextToFrameParameter "GOSTF2_LeftText_Field22", "Инв. № дубл."
-  LinkTextToFrameParameter "GOSTF2_LeftText_Field23", "Подп. и дата инв. дубл."
+  LinkTextToFrameParameter "GOSTF2_LeftText_Field19", "РРЅРІ. в„– РїРѕРґР»."
+  LinkTextToFrameParameter "GOSTF2_LeftText_Field20", "РџРѕРґРї. Рё РґР°С‚Р° РёРЅРІ. РїРѕРґР»."
+  LinkTextToFrameParameter "GOSTF2_LeftText_Field21", "Р’Р·Р°Рј. РёРЅРІ. в„–"
+  LinkTextToFrameParameter "GOSTF2_LeftText_Field22", "РРЅРІ. в„– РґСѓР±Р»."
+  LinkTextToFrameParameter "GOSTF2_LeftText_Field23", "РџРѕРґРї. Рё РґР°С‚Р° РёРЅРІ. РґСѓР±Р»."
 End Sub
 
 
 Sub CATLinkVersionParameter()
-  LinkTextToFrameParameter "GOSTF2_Text_Version", "Версия документа"
+  LinkTextToFrameParameter "GOSTF2_Text_Version", "Р’РµСЂСЃРёСЏ РґРѕРєСѓРјРµРЅС‚Р°"
 End Sub
 
 
 Sub CATLinkOptionalFields2425Parameters()
-  LinkTextToFrameParameter "GOSTF2_LeftText_Field24", "Справ. №"
-  LinkTextToFrameParameter "GOSTF2_LeftText_Field25", "Перв. примен."
+  LinkTextToFrameParameter "GOSTF2_LeftText_Field24", "РЎРїСЂР°РІ. в„–"
+  LinkTextToFrameParameter "GOSTF2_LeftText_Field25", "РџРµСЂРІ. РїСЂРёРјРµРЅ."
 End Sub
 
 
@@ -1098,7 +1098,7 @@ Sub CATPromptPersonAndDate(personParameterName, dateTextName, dialogTitle, perso
   If Trim(currentDate) = "" Then currentDate = CurrentDateForInput()
 
   enteredPerson = InputBox(personPrompt, dialogTitle, currentPerson)
-  enteredDate = InputBox("Укажите дату:", dialogTitle, currentDate)
+  enteredDate = InputBox("РЈРєР°Р¶РёС‚Рµ РґР°С‚Сѓ:", dialogTitle, currentDate)
 
   SetFrameParameterValue personParameterName, enteredPerson
   SafeSetText dateTextName, enteredDate
@@ -1111,16 +1111,16 @@ Sub CATMain()
   Set activeSheet = CATResolveTargetSheet()
 
   If activeSheet Is Nothing Then
-    MsgBox "Не удалось определить активный лист Drafting или Layout2D." & Chr(13) & _
-           "Для Layout2D запустите макрос из активного листа 2D Layout for 3D Design.", _
-           16, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РќРµ СѓРґР°Р»РѕСЃСЊ РѕРїСЂРµРґРµР»РёС‚СЊ Р°РєС‚РёРІРЅС‹Р№ Р»РёСЃС‚ Drafting РёР»Рё Layout2D." & Chr(13) & _
+           "Р”Р»СЏ Layout2D Р·Р°РїСѓСЃС‚РёС‚Рµ РјР°РєСЂРѕСЃ РёР· Р°РєС‚РёРІРЅРѕРіРѕ Р»РёСЃС‚Р° 2D Layout for 3D Design.", _
+           16, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
   CATDrw_Creation activeSheet
 End Sub
 '=============================================================================
-' Стандартные процедуры CATIA Frame and Title Block
+' РЎС‚Р°РЅРґР°СЂС‚РЅС‹Рµ РїСЂРѕС†РµРґСѓСЂС‹ CATIA Frame and Title Block
 '=============================================================================
 Sub CATDrw_Creation(targetSheet)
   If Not CATInit(targetSheet) Then Exit Sub
@@ -1131,9 +1131,9 @@ Sub CATDrw_Creation(targetSheet)
   End If
 
   If HasReference() Then
-    ' Начиная с версии 10 обязательные дополнительные графы 19-23
-    ' создаются вместе с основной надписью. Для ранее созданной рамки
-    ' добавляем их автоматически, если они отсутствуют.
+    ' РќР°С‡РёРЅР°СЏ СЃ РІРµСЂСЃРёРё 10 РѕР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РіСЂР°С„С‹ 19-23
+    ' СЃРѕР·РґР°СЋС‚СЃСЏ РІРјРµСЃС‚Рµ СЃ РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃСЊСЋ. Р”Р»СЏ СЂР°РЅРµРµ СЃРѕР·РґР°РЅРЅРѕР№ СЂР°РјРєРё
+    ' РґРѕР±Р°РІР»СЏРµРј РёС… Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё, РµСЃР»Рё РѕРЅРё РѕС‚СЃСѓС‚СЃС‚РІСѓСЋС‚.
     If Not HasText("GOSTF2_LeftText_Field19") Then
       If CanPlaceAdditionalFields1925() Then AddAdditionalFields1923
     End If
@@ -1142,13 +1142,13 @@ Sub CATDrw_Creation(targetSheet)
     CATUpdateDynamicFields
     CATApplyGeometryStyle
     CATExit targetSheet
-    MsgBox "Рамка и основная надпись формы 2 уже существуют на этом листе. Динамические поля обновлены.", 64, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "Р Р°РјРєР° Рё РѕСЃРЅРѕРІРЅР°СЏ РЅР°РґРїРёСЃСЊ С„РѕСЂРјС‹ 2 СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓСЋС‚ РЅР° СЌС‚РѕРј Р»РёСЃС‚Рµ. Р”РёРЅР°РјРёС‡РµСЃРєРёРµ РїРѕР»СЏ РѕР±РЅРѕРІР»РµРЅС‹.", 64, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
   If Not IsSheetLargeEnough() Then
     CATExit targetSheet
-    MsgBox "Размер листа недостаточен для формы 2 шириной 185 мм.", 16, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "Р Р°Р·РјРµСЂ Р»РёСЃС‚Р° РЅРµРґРѕСЃС‚Р°С‚РѕС‡РµРЅ РґР»СЏ С„РѕСЂРјС‹ 2 С€РёСЂРёРЅРѕР№ 185 РјРј.", 16, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
@@ -1157,8 +1157,8 @@ Sub CATDrw_Creation(targetSheet)
   CATCreateTitleBlockFrame
   CATCreateTitleBlockText
 
-  ' Обязательные дополнительные графы 19-23 создаются одновременно
-  ' с основной надписью.
+  ' РћР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РіСЂР°С„С‹ 19-23 СЃРѕР·РґР°СЋС‚СЃСЏ РѕРґРЅРѕРІСЂРµРјРµРЅРЅРѕ
+  ' СЃ РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃСЊСЋ.
   AddAdditionalFields1923
 
   CATLinkBaseFrameParameters
@@ -1193,7 +1193,7 @@ Sub CATDrw_Resizing(targetSheet)
   End If
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "На листе нет рамки формы 2.", 48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РќР° Р»РёСЃС‚Рµ РЅРµС‚ СЂР°РјРєРё С„РѕСЂРјС‹ 2.", 48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
@@ -1216,8 +1216,8 @@ Sub CATDrw_Resizing(targetSheet)
 
   ComputeTitleBlockTranslation translation
 
-  ' Тексты граф 19-25 пересоздаются, поскольку при переходе А4
-  ' между книжной и альбомной ориентациями меняются координаты и угол текста.
+  ' РўРµРєСЃС‚С‹ РіСЂР°С„ 19-25 РїРµСЂРµСЃРѕР·РґР°СЋС‚СЃСЏ, РїРѕСЃРєРѕР»СЊРєСѓ РїСЂРё РїРµСЂРµС…РѕРґРµ Рђ4
+  ' РјРµР¶РґСѓ РєРЅРёР¶РЅРѕР№ Рё Р°Р»СЊР±РѕРјРЅРѕР№ РѕСЂРёРµРЅС‚Р°С†РёСЏРјРё РјРµРЅСЏСЋС‚СЃСЏ РєРѕРѕСЂРґРёРЅР°С‚С‹ Рё СѓРіРѕР» С‚РµРєСЃС‚Р°.
   DeleteAll "CATDrwSearch.DrwText.Name=GOSTF2_LeftText_*"
   DeleteAll "CATDrwSearch.2DGeometry.Name=GOSTF2_*"
   DeleteAll "CATDrwSearch.2DGeometry.Name=Frame_Sheet_*"
@@ -1262,20 +1262,20 @@ Sub CATDrw_AddOptionalFields2425(targetSheet)
 
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "Сначала создайте рамку и основную надпись формы 2.", 48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ СЂР°РјРєСѓ Рё РѕСЃРЅРѕРІРЅСѓСЋ РЅР°РґРїРёСЃСЊ С„РѕСЂРјС‹ 2.", 48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
   If Not HasText("GOSTF2_LeftText_Field19") Then
     CATExit targetSheet
-    MsgBox "Обязательные дополнительные графы 19-23 отсутствуют. Повторно выполните CATDrw_Creation.", 48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РћР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РіСЂР°С„С‹ 19-23 РѕС‚СЃСѓС‚СЃС‚РІСѓСЋС‚. РџРѕРІС‚РѕСЂРЅРѕ РІС‹РїРѕР»РЅРёС‚Рµ CATDrw_Creation.", 48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
   If HasText("GOSTF2_LeftText_Field24") Then
     CATLinkOptionalFields2425Parameters
     CATExit targetSheet
-    MsgBox "Необязательные графы 24-25 уже добавлены.", 64, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РќРµРѕР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РіСЂР°С„С‹ 24-25 СѓР¶Рµ РґРѕР±Р°РІР»РµРЅС‹.", 64, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
@@ -1295,7 +1295,7 @@ Sub CATDrw_Update(targetSheet)
   End If
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "На листе нет рамки формы 2.", 48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РќР° Р»РёСЃС‚Рµ РЅРµС‚ СЂР°РјРєРё С„РѕСЂРјС‹ 2.", 48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
@@ -1315,14 +1315,14 @@ Sub CATDrw_FillDeveloper(targetSheet)
 
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "Сначала создайте рамку и основную надпись формы 2.", _
-           48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ СЂР°РјРєСѓ Рё РѕСЃРЅРѕРІРЅСѓСЋ РЅР°РґРїРёСЃСЊ С„РѕСЂРјС‹ 2.", _
+           48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
-  CATPromptPersonAndDate "Разработал", "GOSTF2_Text_DeveloperDate", _
-      "Заполнение графы «Разработал»", "Укажите фамилию разработчика:"
-  LinkTextToFrameParameter "GOSTF2_Text_DeveloperName", "Разработал"
+  CATPromptPersonAndDate "Р Р°Р·СЂР°Р±РѕС‚Р°Р»", "GOSTF2_Text_DeveloperDate", _
+      "Р—Р°РїРѕР»РЅРµРЅРёРµ РіСЂР°С„С‹ В«Р Р°Р·СЂР°Р±РѕС‚Р°Р»В»", "РЈРєР°Р¶РёС‚Рµ С„Р°РјРёР»РёСЋ СЂР°Р·СЂР°Р±РѕС‚С‡РёРєР°:"
+  LinkTextToFrameParameter "GOSTF2_Text_DeveloperName", "Р Р°Р·СЂР°Р±РѕС‚Р°Р»"
   CATExit targetSheet
 End Sub
 
@@ -1335,14 +1335,14 @@ Sub CATDrw_FillChecker(targetSheet)
 
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "Сначала создайте рамку и основную надпись формы 2.", _
-           48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ СЂР°РјРєСѓ Рё РѕСЃРЅРѕРІРЅСѓСЋ РЅР°РґРїРёСЃСЊ С„РѕСЂРјС‹ 2.", _
+           48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
-  CATPromptPersonAndDate "Проверил", "GOSTF2_Text_CheckerDate", _
-      "Заполнение графы «Проверил»", "Укажите фамилию проверившего:"
-  LinkTextToFrameParameter "GOSTF2_Text_CheckerName", "Проверил"
+  CATPromptPersonAndDate "РџСЂРѕРІРµСЂРёР»", "GOSTF2_Text_CheckerDate", _
+      "Р—Р°РїРѕР»РЅРµРЅРёРµ РіСЂР°С„С‹ В«РџСЂРѕРІРµСЂРёР»В»", "РЈРєР°Р¶РёС‚Рµ С„Р°РјРёР»РёСЋ РїСЂРѕРІРµСЂРёРІС€РµРіРѕ:"
+  LinkTextToFrameParameter "GOSTF2_Text_CheckerName", "РџСЂРѕРІРµСЂРёР»"
   CATExit targetSheet
 End Sub
 
@@ -1355,14 +1355,14 @@ Sub CATDrw_FillTechnicalSigner(targetSheet)
 
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "Сначала создайте рамку и основную надпись формы 2.", _
-           48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ СЂР°РјРєСѓ Рё РѕСЃРЅРѕРІРЅСѓСЋ РЅР°РґРїРёСЃСЊ С„РѕСЂРјС‹ 2.", _
+           48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
-  CATPromptPersonAndDate "Фамилия подп. КД", "GOSTF2_Text_TechDate", _
-      "Заполнение дополнительной строки", "Укажите фамилию подписывающего КД:"
-  LinkTextToFrameParameter "GOSTF2_Text_TechName", "Фамилия подп. КД"
+  CATPromptPersonAndDate "Р¤Р°РјРёР»РёСЏ РїРѕРґРї. РљР”", "GOSTF2_Text_TechDate", _
+      "Р—Р°РїРѕР»РЅРµРЅРёРµ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕР№ СЃС‚СЂРѕРєРё", "РЈРєР°Р¶РёС‚Рµ С„Р°РјРёР»РёСЋ РїРѕРґРїРёСЃС‹РІР°СЋС‰РµРіРѕ РљР”:"
+  LinkTextToFrameParameter "GOSTF2_Text_TechName", "Р¤Р°РјРёР»РёСЏ РїРѕРґРї. РљР”"
   CATExit targetSheet
 End Sub
 
@@ -1375,14 +1375,14 @@ Sub CATDrw_FillNormController(targetSheet)
 
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "Сначала создайте рамку и основную надпись формы 2.", _
-           48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ СЂР°РјРєСѓ Рё РѕСЃРЅРѕРІРЅСѓСЋ РЅР°РґРїРёСЃСЊ С„РѕСЂРјС‹ 2.", _
+           48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
-  CATPromptPersonAndDate "Нормоконтролер", "GOSTF2_Text_NormDate", _
-      "Заполнение графы «Н. контр.»", "Укажите фамилию нормоконтролера:"
-  LinkTextToFrameParameter "GOSTF2_Text_NormName", "Нормоконтролер"
+  CATPromptPersonAndDate "РќРѕСЂРјРѕРєРѕРЅС‚СЂРѕР»РµСЂ", "GOSTF2_Text_NormDate", _
+      "Р—Р°РїРѕР»РЅРµРЅРёРµ РіСЂР°С„С‹ В«Рќ. РєРѕРЅС‚СЂ.В»", "РЈРєР°Р¶РёС‚Рµ С„Р°РјРёР»РёСЋ РЅРѕСЂРјРѕРєРѕРЅС‚СЂРѕР»РµСЂР°:"
+  LinkTextToFrameParameter "GOSTF2_Text_NormName", "РќРѕСЂРјРѕРєРѕРЅС‚СЂРѕР»РµСЂ"
   CATExit targetSheet
 End Sub
 
@@ -1395,20 +1395,20 @@ Sub CATDrw_FillApproved(targetSheet)
 
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "Сначала создайте рамку и основную надпись формы 2.", _
-           48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ СЂР°РјРєСѓ Рё РѕСЃРЅРѕРІРЅСѓСЋ РЅР°РґРїРёСЃСЊ С„РѕСЂРјС‹ 2.", _
+           48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
-  CATPromptPersonAndDate "Утвердил", "GOSTF2_Text_ApprovedDate", _
-      "Заполнение графы «Утв.»", "Укажите фамилию утвердившего:"
-  LinkTextToFrameParameter "GOSTF2_Text_ApprovedName", "Утвердил"
+  CATPromptPersonAndDate "РЈС‚РІРµСЂРґРёР»", "GOSTF2_Text_ApprovedDate", _
+      "Р—Р°РїРѕР»РЅРµРЅРёРµ РіСЂР°С„С‹ В«РЈС‚РІ.В»", "РЈРєР°Р¶РёС‚Рµ С„Р°РјРёР»РёСЋ СѓС‚РІРµСЂРґРёРІС€РµРіРѕ:"
+  LinkTextToFrameParameter "GOSTF2_Text_ApprovedName", "РЈС‚РІРµСЂРґРёР»"
   CATExit targetSheet
 End Sub
-' Дополнительные команды рамки.
-' AddRevisionBlock добавляет следующую строку таблицы изменений.
-' DeleteLastRevision удаляет последнюю запись и ее дополнительную рамку.
-' AddVersionBlock отдельно добавляет необязательную графу версии 35.
+' Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РєРѕРјР°РЅРґС‹ СЂР°РјРєРё.
+' AddRevisionBlock РґРѕР±Р°РІР»СЏРµС‚ СЃР»РµРґСѓСЋС‰СѓСЋ СЃС‚СЂРѕРєСѓ С‚Р°Р±Р»РёС†С‹ РёР·РјРµРЅРµРЅРёР№.
+' DeleteLastRevision СѓРґР°Р»СЏРµС‚ РїРѕСЃР»РµРґРЅСЋСЋ Р·Р°РїРёСЃСЊ Рё РµРµ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅСѓСЋ СЂР°РјРєСѓ.
+' AddVersionBlock РѕС‚РґРµР»СЊРЅРѕ РґРѕР±Р°РІР»СЏРµС‚ РЅРµРѕР±СЏР·Р°С‚РµР»СЊРЅСѓСЋ РіСЂР°С„Сѓ РІРµСЂСЃРёРё 35.
 
 Function RevisionTextName(revisionIndex, fieldSuffix)
   RevisionTextName = "GOSTF2_Text_Revision" & CStr(revisionIndex) & fieldSuffix
@@ -1549,7 +1549,7 @@ Sub CATCreateRevisionLeftRowFrame(revisionIndex, firstLeftRevisionIndex)
 
   If HasGeometry(geometryPrefix & "_LEFT_Top") Then Exit Sub
 
-  ' У первой строки слева создаем также нижнюю границу всей таблицы.
+  ' РЈ РїРµСЂРІРѕР№ СЃС‚СЂРѕРєРё СЃР»РµРІР° СЃРѕР·РґР°РµРј С‚Р°РєР¶Рµ РЅРёР¶РЅСЋСЋ РіСЂР°РЅРёС†Сѓ РІСЃРµР№ С‚Р°Р±Р»РёС†С‹.
   If rowNumber = 1 Then
     DrawLine xLeft, rowBottom, x0, rowBottom, _
         geometryPrefix & "_LEFT_Bottom"
@@ -1668,31 +1668,31 @@ Sub CATPromptRevisionValues(revisionIndex)
   Dim revisionDate
   Dim sheetPrompt
 
-  dialogTitle = "Добавление изменения " & CStr(revisionIndex)
+  dialogTitle = "Р”РѕР±Р°РІР»РµРЅРёРµ РёР·РјРµРЅРµРЅРёСЏ " & CStr(revisionIndex)
 
-  revisionChange = InputBox("Укажите номер изменения:", dialogTitle, _
+  revisionChange = InputBox("РЈРєР°Р¶РёС‚Рµ РЅРѕРјРµСЂ РёР·РјРµРЅРµРЅРёСЏ:", dialogTitle, _
       Trim(SafeGetText(RevisionTextName(revisionIndex, "Change"))))
 
-  sheetPrompt = "Укажите значение для графы «Лист»:" & Chr(13) & Chr(13) & _
-      "Если листа регистрации изменений нет:" & Chr(13) & _
-      "• «Все» — если изменение относится ко всем листам;" & Chr(13) & _
-      "• перечислите номера изменяемых листов — если изменение относится к отдельным листам." & Chr(13) & Chr(13) & _
-      "Если лист регистрации изменений есть:" & Chr(13) & _
-      "• «Зам.» — для заменяемого листа;" & Chr(13) & _
-      "• «-» — в остальных случаях."
+  sheetPrompt = "РЈРєР°Р¶РёС‚Рµ Р·РЅР°С‡РµРЅРёРµ РґР»СЏ РіСЂР°С„С‹ В«Р›РёСЃС‚В»:" & Chr(13) & Chr(13) & _
+      "Р•СЃР»Рё Р»РёСЃС‚Р° СЂРµРіРёСЃС‚СЂР°С†РёРё РёР·РјРµРЅРµРЅРёР№ РЅРµС‚:" & Chr(13) & _
+      "вЂў В«Р’СЃРµВ» вЂ” РµСЃР»Рё РёР·РјРµРЅРµРЅРёРµ РѕС‚РЅРѕСЃРёС‚СЃСЏ РєРѕ РІСЃРµРј Р»РёСЃС‚Р°Рј;" & Chr(13) & _
+      "вЂў РїРµСЂРµС‡РёСЃР»РёС‚Рµ РЅРѕРјРµСЂР° РёР·РјРµРЅСЏРµРјС‹С… Р»РёСЃС‚РѕРІ вЂ” РµСЃР»Рё РёР·РјРµРЅРµРЅРёРµ РѕС‚РЅРѕСЃРёС‚СЃСЏ Рє РѕС‚РґРµР»СЊРЅС‹Рј Р»РёСЃС‚Р°Рј." & Chr(13) & Chr(13) & _
+      "Р•СЃР»Рё Р»РёСЃС‚ СЂРµРіРёСЃС‚СЂР°С†РёРё РёР·РјРµРЅРµРЅРёР№ РµСЃС‚СЊ:" & Chr(13) & _
+      "вЂў В«Р—Р°Рј.В» вЂ” РґР»СЏ Р·Р°РјРµРЅСЏРµРјРѕРіРѕ Р»РёСЃС‚Р°;" & Chr(13) & _
+      "вЂў В«-В» вЂ” РІ РѕСЃС‚Р°Р»СЊРЅС‹С… СЃР»СѓС‡Р°СЏС…."
 
   revisionSheet = InputBox(sheetPrompt, dialogTitle, _
       Trim(SafeGetText(RevisionTextName(revisionIndex, "Sheet"))))
 
-  revisionDocument = InputBox("Укажите номер документа:", dialogTitle, _
+  revisionDocument = InputBox("РЈРєР°Р¶РёС‚Рµ РЅРѕРјРµСЂ РґРѕРєСѓРјРµРЅС‚Р°:", dialogTitle, _
       Trim(SafeGetText(RevisionTextName(revisionIndex, "Doc"))))
 
-  revisionSign = InputBox("Укажите фамилию изменяющего:", dialogTitle, _
+  revisionSign = InputBox("РЈРєР°Р¶РёС‚Рµ С„Р°РјРёР»РёСЋ РёР·РјРµРЅСЏСЋС‰РµРіРѕ:", dialogTitle, _
       Trim(SafeGetText(RevisionTextName(revisionIndex, "Sign"))))
 
   revisionDate = Trim(SafeGetText(RevisionTextName(revisionIndex, "Date")))
   If revisionDate = "" Then revisionDate = CurrentDateForInput()
-  revisionDate = InputBox("Укажите дату:", dialogTitle, revisionDate)
+  revisionDate = InputBox("РЈРєР°Р¶РёС‚Рµ РґР°С‚Сѓ:", dialogTitle, revisionDate)
 
   SafeSetText RevisionTextName(revisionIndex, "Change"), revisionChange
   SafeSetText RevisionTextName(revisionIndex, "Sheet"), revisionSheet
@@ -1712,8 +1712,8 @@ Sub CATDrw_AddRevisionBlock(targetSheet)
 
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "Сначала создайте рамку и основную надпись формы 2.", _
-           48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ СЂР°РјРєСѓ Рё РѕСЃРЅРѕРІРЅСѓСЋ РЅР°РґРїРёСЃСЊ С„РѕСЂРјС‹ 2.", _
+           48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
@@ -1721,17 +1721,17 @@ Sub CATDrw_AddRevisionBlock(targetSheet)
   firstLeftRevisionIndex = GetFirstLeftRevisionIndex()
   placeLeft = False
 
-  ' После двух заполненных строк предлагаем продолжить таблицу слева.
-  ' Если пользователь пока выбирает «Нет», вопрос повторяется при каждом
-  ' следующем добавлении. После первого выбора «Да» все новые строки
-  ' автоматически продолжаются вверх в левой таблице.
+  ' РџРѕСЃР»Рµ РґРІСѓС… Р·Р°РїРѕР»РЅРµРЅРЅС‹С… СЃС‚СЂРѕРє РїСЂРµРґР»Р°РіР°РµРј РїСЂРѕРґРѕР»Р¶РёС‚СЊ С‚Р°Р±Р»РёС†Сѓ СЃР»РµРІР°.
+  ' Р•СЃР»Рё РїРѕР»СЊР·РѕРІР°С‚РµР»СЊ РїРѕРєР° РІС‹Р±РёСЂР°РµС‚ В«РќРµС‚В», РІРѕРїСЂРѕСЃ РїРѕРІС‚РѕСЂСЏРµС‚СЃСЏ РїСЂРё РєР°Р¶РґРѕРј
+  ' СЃР»РµРґСѓСЋС‰РµРј РґРѕР±Р°РІР»РµРЅРёРё. РџРѕСЃР»Рµ РїРµСЂРІРѕРіРѕ РІС‹Р±РѕСЂР° В«Р”Р°В» РІСЃРµ РЅРѕРІС‹Рµ СЃС‚СЂРѕРєРё
+  ' Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїСЂРѕРґРѕР»Р¶Р°СЋС‚СЃСЏ РІРІРµСЂС… РІ Р»РµРІРѕР№ С‚Р°Р±Р»РёС†Рµ.
   If firstLeftRevisionIndex > 0 Then
     placeLeft = True
   ElseIf revisionIndex >= 3 And CanContinueRevisionTableLeft() Then
     answer = MsgBox( _
-        "Хотите продолжить таблицу изменений слева?", _
+        "РҐРѕС‚РёС‚Рµ РїСЂРѕРґРѕР»Р¶РёС‚СЊ С‚Р°Р±Р»РёС†Сѓ РёР·РјРµРЅРµРЅРёР№ СЃР»РµРІР°?", _
         36, _
-        "Таблица изменений")
+        "РўР°Р±Р»РёС†Р° РёР·РјРµРЅРµРЅРёР№")
 
     If answer = 6 Then
       placeLeft = True
@@ -1756,8 +1756,8 @@ Sub CATDrw_DeleteLastRevision(targetSheet)
 
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "На листе нет рамки формы 2.", _
-           48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РќР° Р»РёСЃС‚Рµ РЅРµС‚ СЂР°РјРєРё С„РѕСЂРјС‹ 2.", _
+           48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
@@ -1765,8 +1765,8 @@ Sub CATDrw_DeleteLastRevision(targetSheet)
 
   If revisionIndex = 0 Then
     CATExit targetSheet
-    MsgBox "В таблице изменений нет записей для удаления.", _
-           64, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "Р’ С‚Р°Р±Р»РёС†Рµ РёР·РјРµРЅРµРЅРёР№ РЅРµС‚ Р·Р°РїРёСЃРµР№ РґР»СЏ СѓРґР°Р»РµРЅРёСЏ.", _
+           64, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
@@ -1778,7 +1778,7 @@ Sub CATDrw_DeleteLastRevision(targetSheet)
   CATExit targetSheet
 End Sub
 
-' Отдельная команда для необязательной графы версии 35.
+' РћС‚РґРµР»СЊРЅР°СЏ РєРѕРјР°РЅРґР° РґР»СЏ РЅРµРѕР±СЏР·Р°С‚РµР»СЊРЅРѕР№ РіСЂР°С„С‹ РІРµСЂСЃРёРё 35.
 Sub CATDrw_AddVersionBlock(targetSheet)
   If Not CATInit(targetSheet) Then Exit Sub
 
@@ -1789,14 +1789,14 @@ Sub CATDrw_AddVersionBlock(targetSheet)
 
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "Сначала создайте рамку и основную надпись формы 2.", 48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ СЂР°РјРєСѓ Рё РѕСЃРЅРѕРІРЅСѓСЋ РЅР°РґРїРёСЃСЊ С„РѕСЂРјС‹ 2.", 48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
   If HasText("GOSTF2_Text_LabelVersion") Then
     CATLinkVersionParameter
     CATExit targetSheet
-    MsgBox "Графа версии уже добавлена.", 64, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "Р“СЂР°С„Р° РІРµСЂСЃРёРё СѓР¶Рµ РґРѕР±Р°РІР»РµРЅР°.", 64, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
@@ -1807,26 +1807,26 @@ Sub CATDrw_AddVersionBlock(targetSheet)
   CATExit targetSheet
 End Sub
 
-' Отдельная команда для необязательных дополнительных граф 27-30.
-' Графы создаются сплошными тонкими линиями над основной надписью.
+' РћС‚РґРµР»СЊРЅР°СЏ РєРѕРјР°РЅРґР° РґР»СЏ РЅРµРѕР±СЏР·Р°С‚РµР»СЊРЅС‹С… РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹С… РіСЂР°С„ 27-30.
+' Р“СЂР°С„С‹ СЃРѕР·РґР°СЋС‚СЃСЏ СЃРїР»РѕС€РЅС‹РјРё С‚РѕРЅРєРёРјРё Р»РёРЅРёСЏРјРё РЅР°Рґ РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃСЊСЋ.
 Sub CATDrw_AddAdditionalFields2730(targetSheet)
   If Not CATInit(targetSheet) Then Exit Sub
 
   If Not HasReference() Then
     CATExit targetSheet
-    MsgBox "Сначала создайте рамку и основную надпись формы 2.", 48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ СЂР°РјРєСѓ Рё РѕСЃРЅРѕРІРЅСѓСЋ РЅР°РґРїРёСЃСЊ С„РѕСЂРјС‹ 2.", 48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
   If HasText("GOSTF2_Text_Field27") Then
     CATExit targetSheet
-    MsgBox "Дополнительные графы 27-30 уже добавлены.", 64, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РіСЂР°С„С‹ 27-30 СѓР¶Рµ РґРѕР±Р°РІР»РµРЅС‹.", 64, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
   If FrameTop() - FrameBottom() < 62.0 Then
     CATExit targetSheet
-    MsgBox "На листе недостаточно места по высоте для дополнительных граф 27-30.", 48, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РќР° Р»РёСЃС‚Рµ РЅРµРґРѕСЃС‚Р°С‚РѕС‡РЅРѕ РјРµСЃС‚Р° РїРѕ РІС‹СЃРѕС‚Рµ РґР»СЏ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹С… РіСЂР°С„ 27-30.", 48, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Sub
   End If
 
@@ -1836,18 +1836,18 @@ Sub CATDrw_AddAdditionalFields2730(targetSheet)
   CATExit targetSheet
 End Sub
 
-' Обязательные дополнительные графы 19-23.
-' Процедура внутренняя: вызывается одновременно с созданием основной надписи.
+' РћР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РіСЂР°С„С‹ 19-23.
+' РџСЂРѕС†РµРґСѓСЂР° РІРЅСѓС‚СЂРµРЅРЅСЏСЏ: РІС‹Р·С‹РІР°РµС‚СЃСЏ РѕРґРЅРѕРІСЂРµРјРµРЅРЅРѕ СЃ СЃРѕР·РґР°РЅРёРµРј РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃРё.
 Sub AddAdditionalFields1923()
   CATCreateAdditionalFields1923Frame
   CATCreateAdditionalFields1923Text
 End Sub
 
-' Отдельная команда для необязательных граф 24 и 25, показанных
-' в форме 2 штриховыми линиями. Сначала должны быть созданы графы 19-23.
+' РћС‚РґРµР»СЊРЅР°СЏ РєРѕРјР°РЅРґР° РґР»СЏ РЅРµРѕР±СЏР·Р°С‚РµР»СЊРЅС‹С… РіСЂР°С„ 24 Рё 25, РїРѕРєР°Р·Р°РЅРЅС‹С…
+' РІ С„РѕСЂРјРµ 2 С€С‚СЂРёС…РѕРІС‹РјРё Р»РёРЅРёСЏРјРё. РЎРЅР°С‡Р°Р»Р° РґРѕР»Р¶РЅС‹ Р±С‹С‚СЊ СЃРѕР·РґР°РЅС‹ РіСЂР°С„С‹ 19-23.
 
 '=============================================================================
-' Инициализация CATIA Drafting
+' РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ CATIA Drafting
 '=============================================================================
 Function CATInit(targetSheet)
   Dim contextName
@@ -1866,8 +1866,8 @@ Function CATInit(targetSheet)
   If Err.Number <> 0 Then
     Err.Clear
     CATInit = False
-    MsgBox "Не удалось открыть фоновый вид активного листа Drafting или Layout2D.", _
-           16, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РќРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„РѕРЅРѕРІС‹Р№ РІРёРґ Р°РєС‚РёРІРЅРѕРіРѕ Р»РёСЃС‚Р° Drafting РёР»Рё Layout2D.", _
+           16, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Function
   End If
 
@@ -1876,9 +1876,9 @@ Function CATInit(targetSheet)
   contextName = GetContext()
   If contextName = "Unexpected" Then
     CATInit = False
-    MsgBox "Макрос поддерживает DrawingSheet и Layout2DSheet." & Chr(13) & _
-           "Текущий тип листа: " & TypeName(Sheet), _
-           16, "ГОСТ Р 2.104-2023 — форма 2"
+    MsgBox "РњР°РєСЂРѕСЃ РїРѕРґРґРµСЂР¶РёРІР°РµС‚ DrawingSheet Рё Layout2DSheet." & Chr(13) & _
+           "РўРµРєСѓС‰РёР№ С‚РёРї Р»РёСЃС‚Р°: " & TypeName(Sheet), _
+           16, "Р“РћРЎРў Р  2.104-2023 вЂ” С„РѕСЂРјР° 2"
     Exit Function
   End If
 
@@ -1899,7 +1899,7 @@ Sub CATExit(targetSheet)
 End Sub
 
 '=============================================================================
-' Геометрические функции
+' Р“РµРѕРјРµС‚СЂРёС‡РµСЃРєРёРµ С„СѓРЅРєС†РёРё
 '=============================================================================
 Function GetWidth()
   Select Case TypeName(Sheet)
@@ -1921,7 +1921,7 @@ Function GetHeight()
       GetHeight = 0.0
   End Select
 End Function
-' Определяет А4 в альбомной ориентации по индексу CATIA и по размерам листа.
+' РћРїСЂРµРґРµР»СЏРµС‚ Рђ4 РІ Р°Р»СЊР±РѕРјРЅРѕР№ РѕСЂРёРµРЅС‚Р°С†РёРё РїРѕ РёРЅРґРµРєСЃСѓ CATIA Рё РїРѕ СЂР°Р·РјРµСЂР°Рј Р»РёСЃС‚Р°.
 Function IsA4Landscape()
   Dim paperIndex
   Dim isA4
@@ -1939,7 +1939,7 @@ Function IsA4Landscape()
   Err.Clear
   On Error GoTo 0
 
-  ' Резервная проверка нужна для пользовательского листа 297 x 210 мм.
+  ' Р РµР·РµСЂРІРЅР°СЏ РїСЂРѕРІРµСЂРєР° РЅСѓР¶РЅР° РґР»СЏ РїРѕР»СЊР·РѕРІР°С‚РµР»СЊСЃРєРѕРіРѕ Р»РёСЃС‚Р° 297 x 210 РјРј.
   If Not isA4 Then
     isA4 = IsGOSTSize(GetHeight(), GetWidth(), 210.0, 297.0)
   End If
@@ -1987,7 +1987,7 @@ Function IsSheetLargeEnough()
   IsSheetLargeEnough = (FrameRight() - FrameLeft() >= TB_WIDTH And FrameTop() - FrameBottom() >= TB_OPTION_TOP)
 End Function
 
-' Проверка места для полосы дополнительных граф 19-25: 287 x 20 мм.
+' РџСЂРѕРІРµСЂРєР° РјРµСЃС‚Р° РґР»СЏ РїРѕР»РѕСЃС‹ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹С… РіСЂР°С„ 19-25: 287 x 20 РјРј.
 Function CanPlaceAdditionalFields1925()
   If IsA4Landscape() Then
     CanPlaceAdditionalFields1925 = ((FrameRight() - FrameLeft()) >= 287.0 And (GetHeight() - FrameTop()) >= 20.0)
@@ -1996,12 +1996,12 @@ Function CanPlaceAdditionalFields1925()
   End If
 End Function
 
-' Преобразование локальных координат полосы 287 x 20 мм в координаты листа.
-' u — координата вдоль полосы, v — координата поперек полосы.
+' РџСЂРµРѕР±СЂР°Р·РѕРІР°РЅРёРµ Р»РѕРєР°Р»СЊРЅС‹С… РєРѕРѕСЂРґРёРЅР°С‚ РїРѕР»РѕСЃС‹ 287 x 20 РјРј РІ РєРѕРѕСЂРґРёРЅР°С‚С‹ Р»РёСЃС‚Р°.
+' u вЂ” РєРѕРѕСЂРґРёРЅР°С‚Р° РІРґРѕР»СЊ РїРѕР»РѕСЃС‹, v вЂ” РєРѕРѕСЂРґРёРЅР°С‚Р° РїРѕРїРµСЂРµРє РїРѕР»РѕСЃС‹.
 Sub DrawAdditionalStripLine(u1, v1, u2, v2, elementName)
   If IsA4Landscape() Then
-    ' При повороте вертикальной полосы в горизонтальное положение
-    ' отсчет v идет от верхней границы листа вниз к рабочей рамке.
+    ' РџСЂРё РїРѕРІРѕСЂРѕС‚Рµ РІРµСЂС‚РёРєР°Р»СЊРЅРѕР№ РїРѕР»РѕСЃС‹ РІ РіРѕСЂРёР·РѕРЅС‚Р°Р»СЊРЅРѕРµ РїРѕР»РѕР¶РµРЅРёРµ
+    ' РѕС‚СЃС‡РµС‚ v РёРґРµС‚ РѕС‚ РІРµСЂС…РЅРµР№ РіСЂР°РЅРёС†С‹ Р»РёСЃС‚Р° РІРЅРёР· Рє СЂР°Р±РѕС‡РµР№ СЂР°РјРєРµ.
     DrawLine FrameLeft() + u1, GetHeight() - v1, FrameLeft() + u2, GetHeight() - v2, elementName
   Else
     DrawLine FrameLeft() - 20.0 + v1, FrameBottom() + u1, FrameLeft() - 20.0 + v2, FrameBottom() + u2, elementName
@@ -2047,7 +2047,7 @@ Sub DrawText(caption, x, y, elementName, anchor, fontSize, angle)
   txt.SetFontSize 0, 0, fontSize
   If angle <> 0 Then txt.Angle = angle
 End Sub
-' Создает текст и задает ширину автоматического переноса строк.
+' РЎРѕР·РґР°РµС‚ С‚РµРєСЃС‚ Рё Р·Р°РґР°РµС‚ С€РёСЂРёРЅСѓ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРіРѕ РїРµСЂРµРЅРѕСЃР° СЃС‚СЂРѕРє.
 Sub DrawTextWrapped(caption, x, y, elementName, anchor, fontSize, angle, wrappingWidth)
   Dim txt
   Dim actualCaption
@@ -2066,8 +2066,8 @@ Sub DrawTextWrapped(caption, x, y, elementName, anchor, fontSize, angle, wrappin
   Err.Clear
   On Error GoTo 0
 End Sub
-' Устанавливает горизонтальное выравнивание абзаца текста.
-' AnchorPosition отвечает за точку привязки, а Justification — за выравнивание строк внутри поля.
+' РЈСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ РіРѕСЂРёР·РѕРЅС‚Р°Р»СЊРЅРѕРµ РІС‹СЂР°РІРЅРёРІР°РЅРёРµ Р°Р±Р·Р°С†Р° С‚РµРєСЃС‚Р°.
+' AnchorPosition РѕС‚РІРµС‡Р°РµС‚ Р·Р° С‚РѕС‡РєСѓ РїСЂРёРІСЏР·РєРё, Р° Justification вЂ” Р·Р° РІС‹СЂР°РІРЅРёРІР°РЅРёРµ СЃС‚СЂРѕРє РІРЅСѓС‚СЂРё РїРѕР»СЏ.
 Sub SetTextJustification(elementName, justification)
   Dim txt
   Dim txtProperties
@@ -2147,7 +2147,7 @@ Sub SelectAll(query)
     Exit Sub
   End If
 
-  ' Резервный путь для иных запросов.
+  ' Р РµР·РµСЂРІРЅС‹Р№ РїСѓС‚СЊ РґР»СЏ РёРЅС‹С… Р·Р°РїСЂРѕСЃРѕРІ.
   On Error Resume Next
   Selection.Add View
   Selection.Search query & ",sel"
@@ -2168,7 +2168,7 @@ Sub MoveTexts(query, dx, dy)
 End Sub
 
 '=============================================================================
-' Контроль наличия рамки и пересчет положения
+' РљРѕРЅС‚СЂРѕР»СЊ РЅР°Р»РёС‡РёСЏ СЂР°РјРєРё Рё РїРµСЂРµСЃС‡РµС‚ РїРѕР»РѕР¶РµРЅРёСЏ
 '=============================================================================
 Function HasReference()
   Dim refText
@@ -2206,16 +2206,16 @@ Sub ComputeTitleBlockTranslation(translation)
 End Sub
 
 '=============================================================================
-' Рамка листа
+' Р Р°РјРєР° Р»РёСЃС‚Р°
 '=============================================================================
 Sub CATCreateFrame()
-  ' Тонкие линии по физической границе листа.
+  ' РўРѕРЅРєРёРµ Р»РёРЅРёРё РїРѕ С„РёР·РёС‡РµСЃРєРѕР№ РіСЂР°РЅРёС†Рµ Р»РёСЃС‚Р°.
   DrawLine 0.0,        0.0,         0.0,        GetHeight(), "Frame_Sheet_Left"
   DrawLine 0.0,        GetHeight(), GetWidth(), GetHeight(), "Frame_Sheet_Top"
   DrawLine GetWidth(), GetHeight(), GetWidth(), 0.0,         "Frame_Sheet_Right"
   DrawLine GetWidth(), 0.0,         0.0,        0.0,         "Frame_Sheet_Bottom"
 
-  ' Рабочая рамка документа по полям ГОСТ.
+  ' Р Р°Р±РѕС‡Р°СЏ СЂР°РјРєР° РґРѕРєСѓРјРµРЅС‚Р° РїРѕ РїРѕР»СЏРј Р“РћРЎРў.
   DrawLine FrameLeft(),  FrameBottom(), FrameRight(), FrameBottom(), "GOSTF2_THICK_Frame_Bottom"
   DrawLine FrameRight(), FrameBottom(), FrameRight(), FrameTop(),    "GOSTF2_THICK_Frame_Right"
   DrawLine FrameRight(), FrameTop(),    FrameLeft(),  FrameTop(),    "GOSTF2_THICK_Frame_Top"
@@ -2223,8 +2223,8 @@ Sub CATCreateFrame()
 End Sub
 
 '=============================================================================
-' Форма 2 — геометрия основной надписи
-' Локальная система координат: x=0..185, y=0..62 от левого нижнего угла.
+' Р¤РѕСЂРјР° 2 вЂ” РіРµРѕРјРµС‚СЂРёСЏ РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃРё
+' Р›РѕРєР°Р»СЊРЅР°СЏ СЃРёСЃС‚РµРјР° РєРѕРѕСЂРґРёРЅР°С‚: x=0..185, y=0..62 РѕС‚ Р»РµРІРѕРіРѕ РЅРёР¶РЅРµРіРѕ СѓРіР»Р°.
 '=============================================================================
 Sub CATCreateTitleBlockFrame()
   Dim x0
@@ -2232,35 +2232,35 @@ Sub CATCreateTitleBlockFrame()
   x0 = TitleX0()
   y0 = TitleY0()
 
-  ' Основная надпись формы 2: 185 x 40 мм над нижней рамкой.
-  ' Нижнее поле 5 мм используется для надписей «Копировал» и «Формат».
+  ' РћСЃРЅРѕРІРЅР°СЏ РЅР°РґРїРёСЃСЊ С„РѕСЂРјС‹ 2: 185 x 40 РјРј РЅР°Рґ РЅРёР¶РЅРµР№ СЂР°РјРєРѕР№.
+  ' РќРёР¶РЅРµРµ РїРѕР»Рµ 5 РјРј РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ РЅР°РґРїРёСЃРµР№ В«РљРѕРїРёСЂРѕРІР°Р»В» Рё В«Р¤РѕСЂРјР°С‚В».
 
-  ' Наружный контур. Нижняя сторона совпадает с нижней линией рамки листа.
+  ' РќР°СЂСѓР¶РЅС‹Р№ РєРѕРЅС‚СѓСЂ. РќРёР¶РЅСЏСЏ СЃС‚РѕСЂРѕРЅР° СЃРѕРІРїР°РґР°РµС‚ СЃ РЅРёР¶РЅРµР№ Р»РёРЅРёРµР№ СЂР°РјРєРё Р»РёСЃС‚Р°.
   DrawLine x0 + 0,   y0 + 0,  x0 + 0,   y0 + 40, "GOSTF2_THICK_TB_Left"
   DrawLine x0 + 0,   y0 + 40, x0 + 185, y0 + 40, "GOSTF2_THICK_TB_Top"
   DrawLine x0 + 185, y0 + 0,  x0 + 185, y0 + 40, "GOSTF2_THICK_TB_Right"
 
-  ' Горизонтали левой части: шаг 5 мм.
+  ' Р“РѕСЂРёР·РѕРЅС‚Р°Р»Рё Р»РµРІРѕР№ С‡Р°СЃС‚Рё: С€Р°Рі 5 РјРј.
   DrawLine x0 + 0, y0 + 5,  x0 + 65,  y0 + 5,  "GOSTF2_THIN_TB_LeftRow05"
   DrawLine x0 + 0, y0 + 10, x0 + 65,  y0 + 10, "GOSTF2_THIN_TB_LeftRow10"
   DrawLine x0 + 0, y0 + 15, x0 + 65,  y0 + 15, "GOSTF2_THIN_TB_LeftRow15"
   DrawLine x0 + 0, y0 + 20, x0 + 65,  y0 + 20, "GOSTF2_THIN_TB_LeftRow20"
   DrawLine x0 + 0, y0 + 25, x0 + 185, y0 + 25, "GOSTF2_THICK_TB_Row25"
 
-  ' Граница заголовка таблицы изменений — основная линия.
+  ' Р“СЂР°РЅРёС†Р° Р·Р°РіРѕР»РѕРІРєР° С‚Р°Р±Р»РёС†С‹ РёР·РјРµРЅРµРЅРёР№ вЂ” РѕСЃРЅРѕРІРЅР°СЏ Р»РёРЅРёСЏ.
   DrawLine x0 + 0, y0 + 30, x0 + 65, y0 + 30, "GOSTF2_THIN_TB_LeftRow30"
-  ' Дополнительная строка таблицы изменений высотой 5 мм.
+  ' Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅР°СЏ СЃС‚СЂРѕРєР° С‚Р°Р±Р»РёС†С‹ РёР·РјРµРЅРµРЅРёР№ РІС‹СЃРѕС‚РѕР№ 5 РјРј.
   DrawLine x0 + 0, y0 + 35, x0 + 65, y0 + 35, "GOSTF2_THIN_TB_LeftRow35"
 
-  ' Вертикали левой части: 7, 10, 23, 15 и 10 мм.
-  ' Все линии доведены до верхней границы y=40 мм.
+  ' Р’РµСЂС‚РёРєР°Р»Рё Р»РµРІРѕР№ С‡Р°СЃС‚Рё: 7, 10, 23, 15 Рё 10 РјРј.
+  ' Р’СЃРµ Р»РёРЅРёРё РґРѕРІРµРґРµРЅС‹ РґРѕ РІРµСЂС…РЅРµР№ РіСЂР°РЅРёС†С‹ y=40 РјРј.
   DrawLine x0 + 7,  y0 + 25, x0 + 7,  y0 + 40, "GOSTF2_THIN_TB_Col07"
   DrawLine x0 + 17, y0 + 0,  x0 + 17, y0 + 40, "GOSTF2_THIN_TB_Col17"
   DrawLine x0 + 40, y0 + 0,  x0 + 40, y0 + 40, "GOSTF2_THIN_TB_Col40"
   DrawLine x0 + 55, y0 + 0,  x0 + 55, y0 + 40, "GOSTF2_THIN_TB_Col55"
   DrawLine x0 + 65, y0 + 0,  x0 + 65, y0 + 40, "GOSTF2_THICK_TB_Col65"
 
-  ' Правая нижняя часть: графы 1, 4, 7, 8 и 9.
+  ' РџСЂР°РІР°СЏ РЅРёР¶РЅСЏСЏ С‡Р°СЃС‚СЊ: РіСЂР°С„С‹ 1, 4, 7, 8 Рё 9.
   DrawLine x0 + 135, y0 + 0,  x0 + 135, y0 + 25, "GOSTF2_THICK_TB_Col135"
   DrawLine x0 + 135, y0 + 15, x0 + 185, y0 + 15, "GOSTF2_THIN_TB_RightRow15"
   DrawLine x0 + 135, y0 + 20, x0 + 185, y0 + 20, "GOSTF2_THIN_TB_RightRow20"
@@ -2272,8 +2272,8 @@ Sub CATCreateTitleBlockFrame()
 End Sub
 
 '=============================================================================
-' Необязательная графа версии 35
-' Добавляется отдельной командой CATDrw_AddVersionBlock.
+' РќРµРѕР±СЏР·Р°С‚РµР»СЊРЅР°СЏ РіСЂР°С„Р° РІРµСЂСЃРёРё 35
+' Р”РѕР±Р°РІР»СЏРµС‚СЃСЏ РѕС‚РґРµР»СЊРЅРѕР№ РєРѕРјР°РЅРґРѕР№ CATDrw_AddVersionBlock.
 '=============================================================================
 Sub CATCreateVersionBlockFrame()
   Dim x0
@@ -2281,8 +2281,8 @@ Sub CATCreateVersionBlockFrame()
   x0 = TitleX0()
   y0 = TitleY0()
 
-  ' Левая линия графы версии продлена вверх на 5 мм — до верхней
-  ' границы основной надписи. Разделительная линия поднята на 5 мм.
+  ' Р›РµРІР°СЏ Р»РёРЅРёСЏ РіСЂР°С„С‹ РІРµСЂСЃРёРё РїСЂРѕРґР»РµРЅР° РІРІРµСЂС… РЅР° 5 РјРј вЂ” РґРѕ РІРµСЂС…РЅРµР№
+  ' РіСЂР°РЅРёС†С‹ РѕСЃРЅРѕРІРЅРѕР№ РЅР°РґРїРёСЃРё. Р Р°Р·РґРµР»РёС‚РµР»СЊРЅР°СЏ Р»РёРЅРёСЏ РїРѕРґРЅСЏС‚Р° РЅР° 5 РјРј.
   DrawLine x0 + 175, y0 + 25, x0 + 175, y0 + 40, "GOSTF2_THIN_TB_VersionLeft"
   DrawLine x0 + 175, y0 + 35, x0 + 185, y0 + 35, "GOSTF2_THIN_TB_VersionRow"
 End Sub
@@ -2293,18 +2293,18 @@ Sub CATCreateVersionBlockText()
   x0 = TitleX0()
   y0 = TitleY0()
 
-  ' Заголовок поднят на 5 мм, значение версии — на 2,5 мм.
-  DrawText "Вер.",          x0 + 180.0, y0 + 37.5, "GOSTF2_Text_LabelVersion", catMiddleCenter, 2.5, 0
+  ' Р—Р°РіРѕР»РѕРІРѕРє РїРѕРґРЅСЏС‚ РЅР° 5 РјРј, Р·РЅР°С‡РµРЅРёРµ РІРµСЂСЃРёРё вЂ” РЅР° 2,5 РјРј.
+  DrawText "Р’РµСЂ.",          x0 + 180.0, y0 + 37.5, "GOSTF2_Text_LabelVersion", catMiddleCenter, 2.5, 0
   DrawText DEFAULT_VERSION, x0 + 180.0, y0 + 30.0, "GOSTF2_Text_Version",      catMiddleCenter, 2.5, 0
 End Sub
 
 '=============================================================================
-' Необязательные дополнительные графы 27-30
-' Добавляются отдельной командой CATDrw_AddAdditionalFields2730.
+' РќРµРѕР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РіСЂР°С„С‹ 27-30
+' Р”РѕР±Р°РІР»СЏСЋС‚СЃСЏ РѕС‚РґРµР»СЊРЅРѕР№ РєРѕРјР°РЅРґРѕР№ CATDrw_AddAdditionalFields2730.
 '
-' Размеры по форме 2:
-'   по X: 14 + 53 + 53 мм; правая граница совпадает с GOSTF2_THICK_Frame_Right;
-'   по Y: нижняя графа 30 — 8 мм, верхние графы 27-29 — 14 мм.
+' Р Р°Р·РјРµСЂС‹ РїРѕ С„РѕСЂРјРµ 2:
+'   РїРѕ X: 14 + 53 + 53 РјРј; РїСЂР°РІР°СЏ РіСЂР°РЅРёС†Р° СЃРѕРІРїР°РґР°РµС‚ СЃ GOSTF2_THICK_Frame_Right;
+'   РїРѕ Y: РЅРёР¶РЅСЏСЏ РіСЂР°С„Р° 30 вЂ” 8 РјРј, РІРµСЂС…РЅРёРµ РіСЂР°С„С‹ 27-29 вЂ” 14 РјРј.
 '=============================================================================
 Sub CATCreateAdditionalFields2730Frame()
   Dim x0
@@ -2330,7 +2330,7 @@ Sub CATCreateAdditionalFields2730Text()
   DrawTextWrapped "", x0 + 158.5, y0 + 55.0, "GOSTF2_Text_Field29", catMiddleCenter, 2.5, 0, 53.0
   DrawTextWrapped "", x0 + 125.0, y0 + 44.0, "GOSTF2_Text_Field30", catMiddleCenter, 2.5, 0, 120.0
 
-  ' Центрирование строк внутри текстовых полей, включая многострочный текст.
+  ' Р¦РµРЅС‚СЂРёСЂРѕРІР°РЅРёРµ СЃС‚СЂРѕРє РІРЅСѓС‚СЂРё С‚РµРєСЃС‚РѕРІС‹С… РїРѕР»РµР№, РІРєР»СЋС‡Р°СЏ РјРЅРѕРіРѕСЃС‚СЂРѕС‡РЅС‹Р№ С‚РµРєСЃС‚.
   SetTextJustification "GOSTF2_Text_Field27", catCenter
   SetTextJustification "GOSTF2_Text_Field28", catCenter
   SetTextJustification "GOSTF2_Text_Field29", catCenter
@@ -2338,56 +2338,56 @@ Sub CATCreateAdditionalFields2730Text()
 End Sub
 
 '=============================================================================
-' Дополнительные графы 19-23 и необязательные графы 24-25.
+' Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РіСЂР°С„С‹ 19-23 Рё РЅРµРѕР±СЏР·Р°С‚РµР»СЊРЅС‹Рµ РіСЂР°С„С‹ 24-25.
 '
-' Локальная полоса имеет длину 287 мм и ширину 20 мм.
-' В книжной ориентации А4 она расположена вертикально слева:
-'   u = 0..287 снизу вверх, v = 0..20 слева направо.
-' В альбомной ориентации А4 она автоматически поворачивается:
-'   u = 0..287 слева направо, v = 0..20 от верхнего края листа вниз к рамке.
+' Р›РѕРєР°Р»СЊРЅР°СЏ РїРѕР»РѕСЃР° РёРјРµРµС‚ РґР»РёРЅСѓ 287 РјРј Рё С€РёСЂРёРЅСѓ 20 РјРј.
+' Р’ РєРЅРёР¶РЅРѕР№ РѕСЂРёРµРЅС‚Р°С†РёРё Рђ4 РѕРЅР° СЂР°СЃРїРѕР»РѕР¶РµРЅР° РІРµСЂС‚РёРєР°Р»СЊРЅРѕ СЃР»РµРІР°:
+'   u = 0..287 СЃРЅРёР·Сѓ РІРІРµСЂС…, v = 0..20 СЃР»РµРІР° РЅР°РїСЂР°РІРѕ.
+' Р’ Р°Р»СЊР±РѕРјРЅРѕР№ РѕСЂРёРµРЅС‚Р°С†РёРё Рђ4 РѕРЅР° Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїРѕРІРѕСЂР°С‡РёРІР°РµС‚СЃСЏ:
+'   u = 0..287 СЃР»РµРІР° РЅР°РїСЂР°РІРѕ, v = 0..20 РѕС‚ РІРµСЂС…РЅРµРіРѕ РєСЂР°СЏ Р»РёСЃС‚Р° РІРЅРёР· Рє СЂР°РјРєРµ.
 '
-' Нижний обязательный блок 19-23 занимает 145 мм:
+' РќРёР¶РЅРёР№ РѕР±СЏР·Р°С‚РµР»СЊРЅС‹Р№ Р±Р»РѕРє 19-23 Р·Р°РЅРёРјР°РµС‚ 145 РјРј:
 '   25 + 35 + 25 + 25 + 35.
-' Верхний необязательный блок 24-25 занимает 120 мм:
-'   60 + 60, начинается с u = 167; между блоками остается 22 мм.
+' Р’РµСЂС…РЅРёР№ РЅРµРѕР±СЏР·Р°С‚РµР»СЊРЅС‹Р№ Р±Р»РѕРє 24-25 Р·Р°РЅРёРјР°РµС‚ 120 РјРј:
+'   60 + 60, РЅР°С‡РёРЅР°РµС‚СЃСЏ СЃ u = 167; РјРµР¶РґСѓ Р±Р»РѕРєР°РјРё РѕСЃС‚Р°РµС‚СЃСЏ 22 РјРј.
 '=============================================================================
 Sub CATCreateAdditionalFields1923Frame()
-  ' Границы обязательного блока 19-23 имеют одинаковую длину 145 мм.
+  ' Р“СЂР°РЅРёС†С‹ РѕР±СЏР·Р°С‚РµР»СЊРЅРѕРіРѕ Р±Р»РѕРєР° 19-23 РёРјРµСЋС‚ РѕРґРёРЅР°РєРѕРІСѓСЋ РґР»РёРЅСѓ 145 РјРј.
   DrawAdditionalStripLine 0.0,   8.0, 145.0, 8.0,  "GOSTF2_THIN_Add1925_Base08"
   DrawAdditionalStripLine 0.0,  13.0, 145.0, 13.0, "GOSTF2_THIN_Add1923_Divider13"
 
-  ' Начальная граница первого поля и внутренние границы граф 19-23.
+  ' РќР°С‡Р°Р»СЊРЅР°СЏ РіСЂР°РЅРёС†Р° РїРµСЂРІРѕРіРѕ РїРѕР»СЏ Рё РІРЅСѓС‚СЂРµРЅРЅРёРµ РіСЂР°РЅРёС†С‹ РіСЂР°С„ 19-23.
   DrawAdditionalStripLine 0.0,   8.0,   0.0, 20.0, "GOSTF2_THIN_Add1923_Start000"
   DrawAdditionalStripLine 25.0,  8.0,  25.0, 20.0, "GOSTF2_THIN_Add1923_Row025"
   DrawAdditionalStripLine 60.0,  8.0,  60.0, 20.0, "GOSTF2_THIN_Add1923_Row060"
   DrawAdditionalStripLine 85.0,  8.0,  85.0, 20.0, "GOSTF2_THIN_Add1923_Row085"
   DrawAdditionalStripLine 110.0, 8.0, 110.0, 20.0, "GOSTF2_THIN_Add1923_Row110"
 
-  ' Конечная граница имеет ту же длину по ширине, что и Row110: 8..20 мм.
+  ' РљРѕРЅРµС‡РЅР°СЏ РіСЂР°РЅРёС†Р° РёРјРµРµС‚ С‚Сѓ Р¶Рµ РґР»РёРЅСѓ РїРѕ С€РёСЂРёРЅРµ, С‡С‚Рѕ Рё Row110: 8..20 РјРј.
   DrawAdditionalStripLine 145.0, 8.0, 145.0, 20.0, "GOSTF2_THIN_Add1923_End145"
 End Sub
 
 Sub CATCreateAdditionalFields1923Text()
-  ' Подписи располагаются в полосе 5 мм (v=8..13), значения — в полосе 7 мм (v=13..20).
-  DrawAdditionalStripText "Инв. № подл.", 12.5, 10.5, "GOSTF2_LeftText_Label19", 23.0
+  ' РџРѕРґРїРёСЃРё СЂР°СЃРїРѕР»Р°РіР°СЋС‚СЃСЏ РІ РїРѕР»РѕСЃРµ 5 РјРј (v=8..13), Р·РЅР°С‡РµРЅРёСЏ вЂ” РІ РїРѕР»РѕСЃРµ 7 РјРј (v=13..20).
+  DrawAdditionalStripText "РРЅРІ. в„– РїРѕРґР».", 12.5, 10.5, "GOSTF2_LeftText_Label19", 23.0
   DrawAdditionalStripText "",             12.5, 16.5, "GOSTF2_LeftText_Field19", 23.0
 
-  DrawAdditionalStripText "Подп. и дата", 42.5, 10.5, "GOSTF2_LeftText_Label20", 33.0
+  DrawAdditionalStripText "РџРѕРґРї. Рё РґР°С‚Р°", 42.5, 10.5, "GOSTF2_LeftText_Label20", 33.0
   DrawAdditionalStripText "",             42.5, 16.5, "GOSTF2_LeftText_Field20", 33.0
 
-  DrawAdditionalStripText "Взам. инв. №", 72.5, 10.5, "GOSTF2_LeftText_Label21", 23.0
+  DrawAdditionalStripText "Р’Р·Р°Рј. РёРЅРІ. в„–", 72.5, 10.5, "GOSTF2_LeftText_Label21", 23.0
   DrawAdditionalStripText "",             72.5, 16.5, "GOSTF2_LeftText_Field21", 23.0
 
-  DrawAdditionalStripText "Инв. № дубл.", 97.5, 10.5, "GOSTF2_LeftText_Label22", 23.0
+  DrawAdditionalStripText "РРЅРІ. в„– РґСѓР±Р».", 97.5, 10.5, "GOSTF2_LeftText_Label22", 23.0
   DrawAdditionalStripText "",             97.5, 16.5, "GOSTF2_LeftText_Field22", 23.0
 
-  DrawAdditionalStripText "Подп. и дата", 127.5, 10.5, "GOSTF2_LeftText_Label23", 33.0
+  DrawAdditionalStripText "РџРѕРґРї. Рё РґР°С‚Р°", 127.5, 10.5, "GOSTF2_LeftText_Label23", 33.0
   DrawAdditionalStripText "",             127.5, 16.5, "GOSTF2_LeftText_Field23", 33.0
 End Sub
 
 Sub CATCreateOptionalFields2425Frame()
-  ' Начальная, промежуточная и конечная границы блока имеют одинаковую
-  ' длину по ширине полосы: от 8 до 20 мм.
+  ' РќР°С‡Р°Р»СЊРЅР°СЏ, РїСЂРѕРјРµР¶СѓС‚РѕС‡РЅР°СЏ Рё РєРѕРЅРµС‡РЅР°СЏ РіСЂР°РЅРёС†С‹ Р±Р»РѕРєР° РёРјРµСЋС‚ РѕРґРёРЅР°РєРѕРІСѓСЋ
+  ' РґР»РёРЅСѓ РїРѕ С€РёСЂРёРЅРµ РїРѕР»РѕСЃС‹: РѕС‚ 8 РґРѕ 20 РјРј.
   DrawAdditionalStripLine 167.0, 8.0, 167.0, 20.0, "GOSTF2_THIN_Add2425_Start167"
 
   DrawAdditionalStripLine 167.0, 8.0,  287.0, 8.0,  "GOSTF2_DASH_Add2425_Base08"
@@ -2397,15 +2397,15 @@ Sub CATCreateOptionalFields2425Frame()
 End Sub
 
 Sub CATCreateOptionalFields2425Text()
-  DrawAdditionalStripText "Справ. №",      197.0, 10.5, "GOSTF2_LeftText_Label24", 58.0
+  DrawAdditionalStripText "РЎРїСЂР°РІ. в„–",      197.0, 10.5, "GOSTF2_LeftText_Label24", 58.0
   DrawAdditionalStripText "",              197.0, 16.5, "GOSTF2_LeftText_Field24", 58.0
 
-  DrawAdditionalStripText "Перв. примен.", 257.0, 10.5, "GOSTF2_LeftText_Label25", 58.0
+  DrawAdditionalStripText "РџРµСЂРІ. РїСЂРёРјРµРЅ.", 257.0, 10.5, "GOSTF2_LeftText_Label25", 58.0
   DrawAdditionalStripText "",              257.0, 16.5, "GOSTF2_LeftText_Field25", 58.0
 End Sub
 
 '=============================================================================
-' Тексты формы 2
+' РўРµРєСЃС‚С‹ С„РѕСЂРјС‹ 2
 '=============================================================================
 Sub CATCreateTitleBlockText()
   Dim x0
@@ -2421,19 +2421,19 @@ Sub CATCreateTitleBlockText()
   If AUTO_FILL_DEVELOPER Then developerName = GetLoginName()
   If AUTO_FILL_DATE Then developerDate = CurrentDateText()
 
-  ' Таблица изменений: две строки по 5 мм.
-  DrawText "Изм.",      x0 + 3.5,  y0 + 27.5, "GOSTF2_Text_LabelChange",   catMiddleCenter, 2.5, 0
-  DrawText "Лист",      x0 + 12.0, y0 + 27.5, "GOSTF2_Text_LabelSheetRev", catMiddleCenter, 2.5, 0
-  DrawText "№ докум.",  x0 + 28.5, y0 + 27.5, "GOSTF2_Text_LabelDocRev",   catMiddleCenter, 2.5, 0
-  DrawText "Подп.",     x0 + 47.5, y0 + 27.5, "GOSTF2_Text_LabelSignRev",  catMiddleCenter, 2.5, 0
-  DrawText "Дата",      x0 + 60.0, y0 + 27.5, "GOSTF2_Text_LabelDateRev",  catMiddleCenter, 2.5, 0
+  ' РўР°Р±Р»РёС†Р° РёР·РјРµРЅРµРЅРёР№: РґРІРµ СЃС‚СЂРѕРєРё РїРѕ 5 РјРј.
+  DrawText "РР·Рј.",      x0 + 3.5,  y0 + 27.5, "GOSTF2_Text_LabelChange",   catMiddleCenter, 2.5, 0
+  DrawText "Р›РёСЃС‚",      x0 + 12.0, y0 + 27.5, "GOSTF2_Text_LabelSheetRev", catMiddleCenter, 2.5, 0
+  DrawText "в„– РґРѕРєСѓРј.",  x0 + 28.5, y0 + 27.5, "GOSTF2_Text_LabelDocRev",   catMiddleCenter, 2.5, 0
+  DrawText "РџРѕРґРї.",     x0 + 47.5, y0 + 27.5, "GOSTF2_Text_LabelSignRev",  catMiddleCenter, 2.5, 0
+  DrawText "Р”Р°С‚Р°",      x0 + 60.0, y0 + 27.5, "GOSTF2_Text_LabelDateRev",  catMiddleCenter, 2.5, 0
 
-  ' Подписи ответственных лиц: пять строк по 5 мм.
-  DrawText "Разраб.",   x0 + 1.0, y0 + 22.5, "GOSTF2_Text_LabelDeveloper", catMiddleLeft, 2.5, 0
-  DrawText "Пров.",     x0 + 1.0, y0 + 17.5, "GOSTF2_Text_LabelChecker",   catMiddleLeft, 2.5, 0
+  ' РџРѕРґРїРёСЃРё РѕС‚РІРµС‚СЃС‚РІРµРЅРЅС‹С… Р»РёС†: РїСЏС‚СЊ СЃС‚СЂРѕРє РїРѕ 5 РјРј.
+  DrawText "Р Р°Р·СЂР°Р±.",   x0 + 1.0, y0 + 22.5, "GOSTF2_Text_LabelDeveloper", catMiddleLeft, 2.5, 0
+  DrawText "РџСЂРѕРІ.",     x0 + 1.0, y0 + 17.5, "GOSTF2_Text_LabelChecker",   catMiddleLeft, 2.5, 0
   DrawText "",          x0 + 1.0, y0 + 12.5, "GOSTF2_Text_LabelTech",      catMiddleLeft, 2.5, 0
-  DrawText "Н. контр.", x0 + 1.0, y0 + 7.5,  "GOSTF2_Text_LabelNorm",      catMiddleLeft, 2.5, 0
-  DrawText "Утв.",      x0 + 1.0, y0 + 2.5,  "GOSTF2_Text_LabelApproved",  catMiddleLeft, 2.5, 0
+  DrawText "Рќ. РєРѕРЅС‚СЂ.", x0 + 1.0, y0 + 7.5,  "GOSTF2_Text_LabelNorm",      catMiddleLeft, 2.5, 0
+  DrawText "РЈС‚РІ.",      x0 + 1.0, y0 + 2.5,  "GOSTF2_Text_LabelApproved",  catMiddleLeft, 2.5, 0
 
   DrawTextWrapped developerName, x0 + 28.5, y0 + 22.5, "GOSTF2_Text_DeveloperName", catMiddleCenter, 2.5, 0, 22.0
   DrawText " ",          x0 + 47.5, y0 + 22.5, "GOSTF2_Text_DeveloperSign", catMiddleCenter, 2.5, 0
@@ -2455,17 +2455,17 @@ Sub CATCreateTitleBlockText()
   DrawText " ", x0 + 47.5, y0 + 2.5, "GOSTF2_Text_ApprovedSign", catMiddleCenter, 2.5, 0
   DrawText "", x0 + 60.0, y0 + 2.5, "GOSTF2_Text_ApprovedDate", catMiddleCenter, 1.5, 0
 
-  ' Основные реквизиты.
+  ' РћСЃРЅРѕРІРЅС‹Рµ СЂРµРєРІРёР·РёС‚С‹.
   DrawTextWrapped DEFAULT_DOCUMENT_TITLE,  x0 + 100.0, y0 + 12.5, "GOSTF2_Text_DocumentTitle",  catMiddleCenter, 3.5, 0, 70.0
   SetTextJustification "GOSTF2_Text_DocumentTitle", catCenter
   DrawTextWrapped DEFAULT_DOCUMENT_NUMBER, x0 + 120.0, y0 + 32.5, "GOSTF2_Text_DocumentNumber", catMiddleCenter, 5.0, 0, 110.0
   SetTextJustification "GOSTF2_Text_DocumentNumber", catCenter
 
-  DrawText "Лит.",   x0 + 142.5, y0 + 22.5, "GOSTF2_Text_LabelLitera", catMiddleCenter, 2.5, 0
-  DrawText "Лист",   x0 + 157.5, y0 + 22.5, "GOSTF2_Text_LabelSheet",  catMiddleCenter, 2.5, 0
-  DrawText "Листов", x0 + 175.0, y0 + 22.5, "GOSTF2_Text_LabelSheets", catMiddleCenter, 2.5, 0
+  DrawText "Р›РёС‚.",   x0 + 142.5, y0 + 22.5, "GOSTF2_Text_LabelLitera", catMiddleCenter, 2.5, 0
+  DrawText "Р›РёСЃС‚",   x0 + 157.5, y0 + 22.5, "GOSTF2_Text_LabelSheet",  catMiddleCenter, 2.5, 0
+  DrawText "Р›РёСЃС‚РѕРІ", x0 + 175.0, y0 + 22.5, "GOSTF2_Text_LabelSheets", catMiddleCenter, 2.5, 0
 
-  ' Каждый текст литеры связан только с одним параметром значения.
+  ' РљР°Р¶РґС‹Р№ С‚РµРєСЃС‚ Р»РёС‚РµСЂС‹ СЃРІСЏР·Р°РЅ С‚РѕР»СЊРєРѕ СЃ РѕРґРЅРёРј РїР°СЂР°РјРµС‚СЂРѕРј Р·РЅР°С‡РµРЅРёСЏ.
   DrawText "", x0 + 137.5, y0 + 17.5, "GOSTF2_Text_Litera1", catMiddleCenter, 3.5, 0
   DrawText "", x0 + 142.5, y0 + 17.5, "GOSTF2_Text_Litera2", catMiddleCenter, 3.5, 0
   DrawText "", x0 + 147.5, y0 + 17.5, "GOSTF2_Text_Litera3", catMiddleCenter, 3.5, 0
@@ -2476,23 +2476,23 @@ Sub CATCreateTitleBlockText()
   DrawTextWrapped DEFAULT_ORGANIZATION, x0 + 160.0, y0 + 7.5, "GOSTF2_Text_Organization", catMiddleCenter, 3.5, 0, 50.0
   SetTextJustification "GOSTF2_Text_Organization", catCenter
 
-  ' Надписи расположены между нижней рамкой и физической границей листа.
-  ' В графе 31 заранее создаются пустые поля даты и фамилии копировавшего.
-  DrawText "Копировал", x0 + 100.0, y0 - 2.5, "GOSTF2_Text_CopiedBy",     catMiddleCenter, 2.5, 0
+  ' РќР°РґРїРёСЃРё СЂР°СЃРїРѕР»РѕР¶РµРЅС‹ РјРµР¶РґСѓ РЅРёР¶РЅРµР№ СЂР°РјРєРѕР№ Рё С„РёР·РёС‡РµСЃРєРѕР№ РіСЂР°РЅРёС†РµР№ Р»РёСЃС‚Р°.
+  ' Р’ РіСЂР°С„Рµ 31 Р·Р°СЂР°РЅРµРµ СЃРѕР·РґР°СЋС‚СЃСЏ РїСѓСЃС‚С‹Рµ РїРѕР»СЏ РґР°С‚С‹ Рё С„Р°РјРёР»РёРё РєРѕРїРёСЂРѕРІР°РІС€РµРіРѕ.
+  DrawText "РљРѕРїРёСЂРѕРІР°Р»", x0 + 100.0, y0 - 2.5, "GOSTF2_Text_CopiedBy",     catMiddleCenter, 2.5, 0
   DrawText " ",         x0 + 120.0, y0 - 2.5, "GOSTF2_Text_CopiedByDate", catMiddleCenter, 2.5, 0
   DrawText " ",         x0 + 137.5, y0 - 2.5, "GOSTF2_Text_CopiedByName", catMiddleCenter, 2.5, 0
 
-  ' Графа 32: значение формата придвинуто к подписи «Формат».
-  DrawText "Формат", x0 + 157.5, y0 - 2.5, "GOSTF2_Text_LabelFormat", catMiddleCenter, 2.5, 0
+  ' Р“СЂР°С„Р° 32: Р·РЅР°С‡РµРЅРёРµ С„РѕСЂРјР°С‚Р° РїСЂРёРґРІРёРЅСѓС‚Рѕ Рє РїРѕРґРїРёСЃРё В«Р¤РѕСЂРјР°С‚В».
+  DrawText "Р¤РѕСЂРјР°С‚", x0 + 157.5, y0 - 2.5, "GOSTF2_Text_LabelFormat", catMiddleCenter, 2.5, 0
   DrawText "",       x0 + 166.0, y0 - 2.5, "GOSTF2_Text_Format",      catMiddleCenter, 2.5, 0
 End Sub
 
-' Текст первой строки изменений создается только командой AddRevisionBlock.
+' РўРµРєСЃС‚ РїРµСЂРІРѕР№ СЃС‚СЂРѕРєРё РёР·РјРµРЅРµРЅРёР№ СЃРѕР·РґР°РµС‚СЃСЏ С‚РѕР»СЊРєРѕ РєРѕРјР°РЅРґРѕР№ AddRevisionBlock.
 Sub CATCreateRevisionBlockText()
   CATCreateRevisionRowText 1
 End Sub
 '=============================================================================
-' Динамические поля
+' Р”РёРЅР°РјРёС‡РµСЃРєРёРµ РїРѕР»СЏ
 '=============================================================================
 Sub CATUpdateDynamicFields()
   Dim totalSheets
@@ -2501,8 +2501,8 @@ Sub CATUpdateDynamicFields()
 
   SafeSetText "GOSTF2_Text_Format", GetDisplayFormat()
 
-  ' Если документ состоит из одного недетального листа,
-  ' номер текущего листа не указываем.
+  ' Р•СЃР»Рё РґРѕРєСѓРјРµРЅС‚ СЃРѕСЃС‚РѕРёС‚ РёР· РѕРґРЅРѕРіРѕ РЅРµРґРµС‚Р°Р»СЊРЅРѕРіРѕ Р»РёСЃС‚Р°,
+  ' РЅРѕРјРµСЂ С‚РµРєСѓС‰РµРіРѕ Р»РёСЃС‚Р° РЅРµ СѓРєР°Р·С‹РІР°РµРј.
   If totalSheets <= 1 Then
     SafeSetText "GOSTF2_Text_Sheet", ""
   Else
@@ -2512,13 +2512,13 @@ Sub CATUpdateDynamicFields()
   SafeSetText "GOSTF2_Text_Sheets", CStr(totalSheets)
 End Sub
 
-' >>> Функция: отображаемое обозначение формата листа.
-' Индексы PaperSize в CATIA V5:
+' >>> Р¤СѓРЅРєС†РёСЏ: РѕС‚РѕР±СЂР°Р¶Р°РµРјРѕРµ РѕР±РѕР·РЅР°С‡РµРЅРёРµ С„РѕСЂРјР°С‚Р° Р»РёСЃС‚Р°.
+' РРЅРґРµРєСЃС‹ PaperSize РІ CATIA V5:
 ' 0 Letter, 1 Legal, 2 A0, 3 A1, 4 A2, 5 A3, 6 A4,
 ' 7 A, 8 B, 9 C, 10 D, 11 E, 12 F, 13 User.
 '
-' Для CatPaperUser дополнительно выполняется распознавание размеров
-' основных и производных форматов по ГОСТ 2.301-68.
+' Р”Р»СЏ CatPaperUser РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕ РІС‹РїРѕР»РЅСЏРµС‚СЃСЏ СЂР°СЃРїРѕР·РЅР°РІР°РЅРёРµ СЂР°Р·РјРµСЂРѕРІ
+' РѕСЃРЅРѕРІРЅС‹С… Рё РїСЂРѕРёР·РІРѕРґРЅС‹С… С„РѕСЂРјР°С‚РѕРІ РїРѕ Р“РћРЎРў 2.301-68.
 Function GetDisplayFormat()
   Dim formatNames
   Dim paperIndex
@@ -2538,13 +2538,13 @@ Function GetDisplayFormat()
   Err.Clear
   On Error GoTo 0
 
-  ' Стандартные форматы CATIA возвращаем непосредственно по индексу.
+  ' РЎС‚Р°РЅРґР°СЂС‚РЅС‹Рµ С„РѕСЂРјР°С‚С‹ CATIA РІРѕР·РІСЂР°С‰Р°РµРј РЅРµРїРѕСЃСЂРµРґСЃС‚РІРµРЅРЅРѕ РїРѕ РёРЅРґРµРєСЃСѓ.
   If result <> "" And result <> "User" Then
     GetDisplayFormat = result
     Exit Function
   End If
 
-  ' Пользовательский формат распознаем по фактическим размерам листа.
+  ' РџРѕР»СЊР·РѕРІР°С‚РµР»СЊСЃРєРёР№ С„РѕСЂРјР°С‚ СЂР°СЃРїРѕР·РЅР°РµРј РїРѕ С„Р°РєС‚РёС‡РµСЃРєРёРј СЂР°Р·РјРµСЂР°Рј Р»РёСЃС‚Р°.
   result = GetGOSTFormatByDimensions(GetWidth(), GetHeight())
   If result <> "" Then
     GetDisplayFormat = result
@@ -2553,13 +2553,13 @@ Function GetDisplayFormat()
   End If
 End Function
 
-' Совместимость с предыдущими версиями макроса.
+' РЎРѕРІРјРµСЃС‚РёРјРѕСЃС‚СЊ СЃ РїСЂРµРґС‹РґСѓС‰РёРјРё РІРµСЂСЃРёСЏРјРё РјР°РєСЂРѕСЃР°.
 Function GetFormatName()
   GetFormatName = GetDisplayFormat()
 End Function
 
-' Распознавание основных и производных форматов ГОСТ 2.301-68.
-' Ориентация листа значения не имеет.
+' Р Р°СЃРїРѕР·РЅР°РІР°РЅРёРµ РѕСЃРЅРѕРІРЅС‹С… Рё РїСЂРѕРёР·РІРѕРґРЅС‹С… С„РѕСЂРјР°С‚РѕРІ Р“РћРЎРў 2.301-68.
+' РћСЂРёРµРЅС‚Р°С†РёСЏ Р»РёСЃС‚Р° Р·РЅР°С‡РµРЅРёСЏ РЅРµ РёРјРµРµС‚.
 Function GetGOSTFormatByDimensions(widthValue, heightValue)
   Dim w
   Dim h
@@ -2575,7 +2575,7 @@ Function GetGOSTFormatByDimensions(widthValue, heightValue)
 
   GetGOSTFormatByDimensions = ""
 
-  ' Основные форматы и допускаемый формат A5.
+  ' РћСЃРЅРѕРІРЅС‹Рµ С„РѕСЂРјР°С‚С‹ Рё РґРѕРїСѓСЃРєР°РµРјС‹Р№ С„РѕСЂРјР°С‚ A5.
   If IsGOSTSize(w, h, 841, 1189) Then GetGOSTFormatByDimensions = "A0": Exit Function
   If IsGOSTSize(w, h, 594, 841)  Then GetGOSTFormatByDimensions = "A1": Exit Function
   If IsGOSTSize(w, h, 420, 594)  Then GetGOSTFormatByDimensions = "A2": Exit Function
@@ -2583,7 +2583,7 @@ Function GetGOSTFormatByDimensions(widthValue, heightValue)
   If IsGOSTSize(w, h, 210, 297)  Then GetGOSTFormatByDimensions = "A4": Exit Function
   If IsGOSTSize(w, h, 148, 210)  Then GetGOSTFormatByDimensions = "A5": Exit Function
 
-  ' Производные форматы по таблице 2 ГОСТ 2.301-68.
+  ' РџСЂРѕРёР·РІРѕРґРЅС‹Рµ С„РѕСЂРјР°С‚С‹ РїРѕ С‚Р°Р±Р»РёС†Рµ 2 Р“РћРЎРў 2.301-68.
   If IsGOSTSize(w, h, 1189, 1682) Then GetGOSTFormatByDimensions = "A0x2": Exit Function
 
   If IsGOSTSize(w, h, 841, 1783) Then GetGOSTFormatByDimensions = "A1x3": Exit Function
@@ -2621,9 +2621,9 @@ Function IsGOSTDimension(actualValue, nominalValue)
   IsGOSTDimension = (Abs(CDbl(actualValue) - CDbl(nominalValue)) <= tolerance)
 End Function
 
-' Предельные отклонения сторон форматов по таблице 3 ГОСТ 2.301-68:
-' до 150 мм — +/-1,5 мм; свыше 150 до 600 мм — +/-2,0 мм;
-' свыше 600 мм — +/-3,0 мм.
+' РџСЂРµРґРµР»СЊРЅС‹Рµ РѕС‚РєР»РѕРЅРµРЅРёСЏ СЃС‚РѕСЂРѕРЅ С„РѕСЂРјР°С‚РѕРІ РїРѕ С‚Р°Р±Р»РёС†Рµ 3 Р“РћРЎРў 2.301-68:
+' РґРѕ 150 РјРј вЂ” +/-1,5 РјРј; СЃРІС‹С€Рµ 150 РґРѕ 600 РјРј вЂ” +/-2,0 РјРј;
+' СЃРІС‹С€Рµ 600 РјРј вЂ” +/-3,0 РјРј.
 Function GetGOSTDimensionTolerance(nominalValue)
   If nominalValue <= 150 Then
     GetGOSTDimensionTolerance = 1.5
@@ -2743,7 +2743,7 @@ Function SafeGetText(textName)
 End Function
 
 '=============================================================================
-' Оформление линий
+' РћС„РѕСЂРјР»РµРЅРёРµ Р»РёРЅРёР№
 '=============================================================================
 Sub CATApplyGeometryStyle()
   On Error Resume Next
@@ -2766,8 +2766,8 @@ Sub CATApplyGeometryStyle()
   Selection.VisProperties.SetRealWidth 1, 0
   Selection.Clear
 
-  ' Эти элементы сохраняют прежние имена GOSTF2_THIN_*,
-  ' но по форме 2 должны выполняться основной (жирной) линией.
+  ' Р­С‚Рё СЌР»РµРјРµРЅС‚С‹ СЃРѕС…СЂР°РЅСЏСЋС‚ РїСЂРµР¶РЅРёРµ РёРјРµРЅР° GOSTF2_THIN_*,
+  ' РЅРѕ РїРѕ С„РѕСЂРјРµ 2 РґРѕР»Р¶РЅС‹ РІС‹РїРѕР»РЅСЏС‚СЊСЃСЏ РѕСЃРЅРѕРІРЅРѕР№ (Р¶РёСЂРЅРѕР№) Р»РёРЅРёРµР№.
   ApplyThickStyleByName "GOSTF2_THIN_TB_LeftRow30"
   ApplyThickStyleByName "GOSTF2_THIN_TB_Col07"
   ApplyThickStyleByName "GOSTF2_THIN_TB_Col17"
@@ -2780,9 +2780,9 @@ Sub CATApplyGeometryStyle()
   ApplyThickStyleByName "GOSTF2_THIN_TB_Col150"
   ApplyThickStyleByName "GOSTF2_THIN_TB_Col165"
 
-  ' Все линии обязательных граф 19-23 и необязательных граф 24-25
-  ' выполняются сплошными основными (толстыми) линиями. Имена элементов
-  ' сохранены для совместимости с предыдущими версиями макроса.
+  ' Р’СЃРµ Р»РёРЅРёРё РѕР±СЏР·Р°С‚РµР»СЊРЅС‹С… РіСЂР°С„ 19-23 Рё РЅРµРѕР±СЏР·Р°С‚РµР»СЊРЅС‹С… РіСЂР°С„ 24-25
+  ' РІС‹РїРѕР»РЅСЏСЋС‚СЃСЏ СЃРїР»РѕС€РЅС‹РјРё РѕСЃРЅРѕРІРЅС‹РјРё (С‚РѕР»СЃС‚С‹РјРё) Р»РёРЅРёСЏРјРё. РРјРµРЅР° СЌР»РµРјРµРЅС‚РѕРІ
+  ' СЃРѕС…СЂР°РЅРµРЅС‹ РґР»СЏ СЃРѕРІРјРµСЃС‚РёРјРѕСЃС‚Рё СЃ РїСЂРµРґС‹РґСѓС‰РёРјРё РІРµСЂСЃРёСЏРјРё РјР°РєСЂРѕСЃР°.
   ApplyThickStyleByName "GOSTF2_THIN_Add1925_Base08"
   ApplyThickStyleByName "GOSTF2_THIN_Add1923_Divider13"
   ApplyThickStyleByName "GOSTF2_THIN_Add1923_Start000"
@@ -2798,15 +2798,15 @@ Sub CATApplyGeometryStyle()
   ApplyThickStyleByName "GOSTF2_DASH_Add2425_Row227"
   ApplyThickStyleByName "GOSTF2_THIN_Add2425_End287"
 
-  ' Границы дополнительных граф 27-30 сохраняют прежние имена GOSTF2_DASH_*,
-  ' но по текущей настройке выполняются сплошными тонкими линиями.
+  ' Р“СЂР°РЅРёС†С‹ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹С… РіСЂР°С„ 27-30 СЃРѕС…СЂР°РЅСЏСЋС‚ РїСЂРµР¶РЅРёРµ РёРјРµРЅР° GOSTF2_DASH_*,
+  ' РЅРѕ РїРѕ С‚РµРєСѓС‰РµР№ РЅР°СЃС‚СЂРѕР№РєРµ РІС‹РїРѕР»РЅСЏСЋС‚СЃСЏ СЃРїР»РѕС€РЅС‹РјРё С‚РѕРЅРєРёРјРё Р»РёРЅРёСЏРјРё.
   ApplyThinStyleByName "GOSTF2_DASH_TB_Field2730_Left"
   ApplyThinStyleByName "GOSTF2_DASH_TB_Field2730_Top"
   ApplyThinStyleByName "GOSTF2_DASH_TB_Field2730_Row48"
   ApplyThinStyleByName "GOSTF2_DASH_TB_Field2730_Col79"
   ApplyThinStyleByName "GOSTF2_DASH_TB_Field2730_Col132"
 
-  ' Линии физической границы листа выполняются тонкими.
+  ' Р›РёРЅРёРё С„РёР·РёС‡РµСЃРєРѕР№ РіСЂР°РЅРёС†С‹ Р»РёСЃС‚Р° РІС‹РїРѕР»РЅСЏСЋС‚СЃСЏ С‚РѕРЅРєРёРјРё.
   ApplyThinStyleByName "Frame_Sheet_Left"
   ApplyThinStyleByName "Frame_Sheet_Top"
   ApplyThinStyleByName "Frame_Sheet_Right"
