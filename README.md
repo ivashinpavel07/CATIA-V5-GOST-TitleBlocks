@@ -21,6 +21,7 @@
 - 🎥 [Видео-демонстрация работы рамок](https://youtu.be/IT8JHiXDZ3M)
 - ⚙️ [Доработка `GOST_R_2_104_2023_Form2_ESKD_Settings.CATScript`](http://youtube.com/post/UgkxHmf3p2WUnwuISQ5M6U446kLtw7mpn9zf?si=ij7rqbESFZsnRZKH)
 - 📐 [Бесплатная «Адаптация CATIA V5 к ЕСКД»](http://youtube.com/post/UgkxpsN-LXYrvfyszZzkY06S689n-6upn11q?si=fMOqBxDJF7Y75FcA)
+- 🌐 [Версия для CATIA 3DEXPERIENCE](https://github.com/ivashinpavel07/CATIA-3DEXPERIENCE-GOST-TitleBlocks)
 
 ---
 
@@ -47,7 +48,9 @@
 - [Статус проекта](#-статус-проекта)
 - [Ограничения](#️-ограничения)
 - [Обратная связь](#-обратная-связь)
+- [Версия для CATIA 3DEXPERIENCE](#-версия-для-catia-3dexperience)
 - [English version](#-english-version)
+- [CATIA 3DEXPERIENCE version](#-catia-3dexperience-version)
 
 ---
 
@@ -832,6 +835,25 @@ CATIA и 3DEXPERIENCE являются товарными знаками Dassaul
 
 ---
 
+## 🌐 Версия для CATIA 3DEXPERIENCE
+
+Для **CATIA 3DEXPERIENCE** разработана отдельная версия проекта, адаптированная под архитектуру 3DEXPERIENCE, работу с `DrawingRoot` / `Layout2DRoot`, атрибутами `VPMRepReference` и настройками IGAGOST.
+
+🔗 [CATIA 3DEXPERIENCE — GOST Title Blocks](https://github.com/ivashinpavel07/CATIA-3DEXPERIENCE-GOST-TitleBlocks)
+
+### Основные отличия версии 3DEXPERIENCE
+
+- работа через `ActiveEditor`;
+- поддержка `DrawingRoot` и `Layout2DRoot`;
+- обозначение документа связано с `V_Name`;
+- наименование/описание связано с `V_description`;
+- версия документа связана с `revision`;
+- получение повторяющихся данных основной надписи из настроек IGAGOST;
+- отдельные `.CATNls` для локализации команд и диалоговых сообщений;
+- создание рамки без визуального переключения пользователя в Background View.
+
+Версия для CATIA V5 и версия для 3DEXPERIENCE развиваются как отдельные проекты.
+
 # 🌍 English version
 
 # ⚙️ CATIA V5 — GOST R 2.104-2023 Title Blocks
@@ -857,6 +879,7 @@ Implemented features include:
 - 🎥 [Title block script demonstration](https://youtu.be/IT8JHiXDZ3M)
 - ⚙️ [Update of `GOST_R_2_104_2023_Form2_ESKD_Settings.CATScript`](http://youtube.com/post/UgkxHmf3p2WUnwuISQ5M6U446kLtw7mpn9zf?si=ij7rqbESFZsnRZKH)
 - 📐 [Free CATIA V5 ESKD adaptation](http://youtube.com/post/UgkxpsN-LXYrvfyszZzkY06S689n-6upn11q?si=fMOqBxDJF7Y75FcA)
+- 🌐 [CATIA 3DEXPERIENCE version](https://github.com/ivashinpavel07/CATIA-3DEXPERIENCE-GOST-TitleBlocks)
 
 ---
 
@@ -1323,5 +1346,26 @@ Topics of particular interest include:
 - revision automation;
 - engineering change notices;
 - automatic revision tables;
+
+## 🌐 CATIA 3DEXPERIENCE version
+
+A separate version of the project is available for **CATIA 3DEXPERIENCE**.
+
+It has been adapted to the 3DEXPERIENCE architecture, including `DrawingRoot` / `Layout2DRoot`, `VPMRepReference` attributes and IGAGOST settings.
+
+🔗 [CATIA 3DEXPERIENCE — GOST Title Blocks](https://github.com/ivashinpavel07/CATIA-3DEXPERIENCE-GOST-TitleBlocks)
+
+### Main differences in the 3DEXPERIENCE version
+
+- uses `ActiveEditor`;
+- supports `DrawingRoot` and `Layout2DRoot`;
+- document number is linked to `V_Name`;
+- document title/description is linked to `V_description`;
+- document revision is linked to `revision`;
+- reusable title-block data can be obtained from IGAGOST settings;
+- separate `.CATNls` files are used to localize commands and dialog messages;
+- title blocks are created without visibly switching the user to Background View.
+
+The CATIA V5 and CATIA 3DEXPERIENCE versions are maintained as separate projects.
 - automatic Revision Registration Sheets;
 - 3DEXPERIENCE support.
