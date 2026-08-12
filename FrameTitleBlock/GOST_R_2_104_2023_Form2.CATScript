@@ -1967,7 +1967,7 @@ Sub CATUpdateDynamicFields()
   ' Если документ состоит из одного недетального листа,
   ' номер текущего листа не указываем.
   If totalSheets <= 1 Then
-    SafeSetText "GOSTF2_Text_Sheet", ""
+    SafeSetText "GOSTF2_Text_Sheet", "1"
   Else
     SafeSetText "GOSTF2_Text_Sheet", CStr(GetCurrentSheetNumber())
   End If
